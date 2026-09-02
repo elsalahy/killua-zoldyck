@@ -78,6 +78,15 @@ function extract(theme) {
     'selection': at('editor.selectionBackground'),
     'badge-bg': at('badge.background'),
     'badge-fg': at('badge.foreground'),
+    // Diff. Upstream sets no line or gutter wash at all, so those fall back to
+    // transparent — which is itself the honest comparison.
+    'diff-line-add': at('diffEditor.insertedLineBackground', 'transparent'),
+    'diff-word-add': at('diffEditor.insertedTextBackground', 'transparent'),
+    'diff-line-del': at('diffEditor.removedLineBackground', 'transparent'),
+    'diff-word-del': at('diffEditor.removedTextBackground', 'transparent'),
+    'diff-gutter-add': at('diffEditorGutter.insertedLineBackground', 'transparent'),
+    'diff-gutter-del': at('diffEditorGutter.removedLineBackground', 'transparent'),
+    'diff-border': at('diffEditor.border', 'transparent'),
     // Syntax
     'c': tok('comment'),
     'k': tok('keyword'),
@@ -146,6 +155,24 @@ function renderCode(sample) {
 }
 
 const LINES = renderCode(SAMPLE);
+
+// The same method, one hunk deep. ‹…› wraps the words that actually changed,
+// which is what VS Code paints the strong wash on.
+const DIFF_SAMPLE = [
+	[15, ' ', '  «c|/** Drains stored aura and converts it into electricity. */»'],
+	[16, '-', '  «f|godspeed»(«pm|target»: «t|Hunter», «pm|multiplier» «o|=» ‹«n|1»›): «t|Strike» «o||» «n|null» {'],
+	[16, '+', '  «f|godspeed»(«pm|target»: «t|Hunter», «pm|multiplier» «o|=» ‹«n|1.5»›): «t|Strike» «o||» «n|null» {'],
+	[17, ' ', '    «k|if» («k|this».«v|charge» «o|<» «n|20») «k|return» «n|null»;'],
+	[18, '-', '    «k|this».«v|charge» «o|-=» ‹«n|20»› «o|*» «pm|multiplier»;'],
+	[18, '+', '    «k|this».«v|charge» «o|-=» ‹«n|12»› «o|*» «pm|multiplier»;'],
+];
+
+const DIFF_LINES = DIFF_SAMPLE.map(([n, sign, code]) => ({
+	n,
+	sign,
+	cls: sign === '+' ? 'add' : sign === '-' ? 'del' : '',
+	html: renderCode(code)[0].html.replace(/‹/g, '<span class="w">').replace(/›/g, '</span>'),
+}));
 const ACTIVE_LINE = 17; // the aura-drain line — where the cursor sits
 
 // ── Syntax roles, for the legend ────────────────────────────────────────────
@@ -439,6 +466,31 @@ const HEAD = `<meta charset="utf-8">
 	.t-o { color: var(--o); }
 	.t-x { color: var(--x); }
 
+	.diff {
+		border-radius: 12px; overflow: hidden auto; box-shadow: var(--mock-shadow);
+		border: 1px solid var(--diff-border);
+		background: var(--editor-bg);
+		font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+		font-size: 13px; line-height: 1.7; padding: 10px 0;
+		--ease: 260ms cubic-bezier(.4, 0, .2, 1);
+		transition: background var(--ease), border-color var(--ease);
+	}
+	.diff * { transition: background-color var(--ease), color var(--ease); }
+	@media (prefers-reduced-motion: reduce) { .diff, .diff * { transition: none; } }
+	.diff .dl { display: flex; white-space: pre; }
+	.diff .nr {
+		width: 44px; flex: none; text-align: right; padding-right: 10px;
+		color: var(--line-nr); user-select: none; font-variant-numeric: tabular-nums;
+	}
+	.diff .sg { width: 20px; flex: none; text-align: center; color: var(--line-nr); user-select: none; }
+	.diff .src { flex: 1; color: var(--editor-fg); padding-right: 16px; }
+	.diff .dl.add { background: var(--diff-line-add); }
+	.diff .dl.del { background: var(--diff-line-del); }
+	.diff .dl.add .nr, .diff .dl.add .sg { background: var(--diff-gutter-add); }
+	.diff .dl.del .nr, .diff .dl.del .sg { background: var(--diff-gutter-del); }
+	.diff .dl.add .w { background: var(--diff-word-add); }
+	.diff .dl.del .w { background: var(--diff-word-del); }
+
 	.now {
 		display: flex; align-items: baseline; justify-content: space-between;
 		gap: 16px; flex-wrap: wrap;
@@ -572,6 +624,10 @@ const BODY = `<div class="wrap">
 				</div>
 			</div>
 		</div>
+		<h3 style="margin-top:8px">The same hunk, as a diff</h3>
+		<div class="diff" id="diff">${DIFF_LINES.map((l) => `<div class="dl ${l.cls}"><span class="nr">${l.n}</span><span class="sg">${l.sign === ' ' ? '&nbsp;' : l.sign}</span><span class="src">${l.html}</span></div>`).join('')}</div>
+		<p class="note">Blue for added, magenta for removed — a pair that stays apart under red-green colour blindness, which a green/red diff does not. The line carries a faint wash, the words that actually changed carry a strong one, and the gutter takes a third. Every alpha is the strongest value that still keeps syntax and line numbers legible; compare against the original to see that upstream marks the changed words only.</p>
+
 		<p class="note">The mock reads its colours straight out of the built theme files, so it shows what VS&nbsp;Code will actually render. Hold the compare button to flip the same view back to Shades of Purple at the matching depth.</p>
 	</section>
 
@@ -662,6 +718,7 @@ const BODY = `<div class="wrap">
 	const ROLE_KEYS = ${JSON.stringify(ROLES.map((r) => r[0]))};
 
 	const mock = document.getElementById('mock');
+	const diff = document.getElementById('diff');
 	const nowName = document.getElementById('now-name');
 	const nowHex = document.getElementById('now-hex');
 	const compare = document.getElementById('compare');
@@ -680,6 +737,7 @@ const BODY = `<div class="wrap">
 		for (const [k, v] of Object.entries(theme)) {
 			if (k === 'name' || typeof v !== 'string') continue;
 			mock.style.setProperty('--' + k, v);
+			diff.style.setProperty('--' + k, v);
 		}
 		nowName.textContent = theme.name;
 		nowHex.textContent = 'editor.background ' + String(theme['editor-bg']).toUpperCase();

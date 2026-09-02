@@ -10,6 +10,20 @@
 	"name": "Killua Godspeed",
 	"type": "dark",
 	"colors": {
+		"editorOverviewRuler.modifiedForeground": "#9C86F5CC",
+		"editorOverviewRuler.deletedForeground": "#FF4D85CC",
+		"editorOverviewRuler.addedForeground": "#3FC4FFCC",
+		"diffEditor.border": "#754571",
+		"diffEditor.removedTextBorder": "#00000000",
+		"diffEditor.insertedTextBorder": "#00000000",
+		"diffEditorOverview.removedForeground": "#FF4D85",
+		"diffEditorOverview.insertedForeground": "#3FC4FF",
+		"diffEditorGutter.removedLineBackground": "#FF4D8526",
+		"diffEditorGutter.insertedLineBackground": "#3FC4FF26",
+		"diffEditor.removedLineBackground": "#FF4D850F",
+		"diffEditor.insertedLineBackground": "#3FC4FF0F",
+		"editorInfo.foreground": "#B79CFF",
+		"editorCursor.background": "#12142E",
 		"editorLineNumber.activeForeground": "#3FC4FF",
 		// Activity Bar.
 		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_activity-bar
@@ -83,7 +97,7 @@
 		"editor.background": "#2A2E63", // Editor background color.
 		"editor.foreground": "#FBFAFB", // Editor default foreground color.
 		"editorLineNumber.foreground": "#A9A3D6", // Color of editor line numbers.
-		"editorCursor.foreground": "#3FC4FF", //  Color of the editor cursor.
+		"editorCursor.foreground": "#FFD93D", //  Color of the editor cursor.
 
 		//  The selection color battle starts here.
 		"editor.selectionBackground": "#9C86F588", // Color of the editor selection.
@@ -118,18 +132,18 @@
 		// "editorError.border": "#F0473FF5",
 		"editorError.foreground": "#F0473FF5",
 		"editorWarning.border": "#FBFAFB00",
-		"editorWarning.foreground": "#3FC4FF",
+		"editorWarning.foreground": "#FFC46B",
 
 		// Gutter: The gutter contains the glyph margins and the line numbers:
 		"editorGutter.background": "#24285A",
-		"editorGutter.addedBackground": "#3FA878",
-		"editorGutter.deletedBackground": "#F0473FF5",
+		"editorGutter.addedBackground": "#3FC4FF",
+		"editorGutter.deletedBackground": "#FF4D85",
 		"editorGutter.modifiedBackground": "#9C86F546",
 
 		// Diff Editor.
 		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_diff-editor-colors
-		"diffEditor.insertedTextBackground": "#4FD98A20",
-		"diffEditor.removedTextBackground": "#F0473F20",
+		"diffEditor.insertedTextBackground": "#3FC4FF1A",
+		"diffEditor.removedTextBackground": "#FF4D851A",
 
 		// Editor Groups & Tabs.
 		// "editorGroup.background": "#F0473FF5", // Deprecated in v1.25
@@ -177,7 +191,7 @@
 		// The editor marker view shows when navigating to errors and warnings in the editor (Go to Next Error or Warning command).
 		"editorMarkerNavigation.background": "#3E4A6B33",
 		"editorMarkerNavigationError.background": "#F0473FF5",
-		"editorMarkerNavigationWarning.background": "#3FC4FF",
+		"editorMarkerNavigationWarning.background": "#FFC46B",
 
 		// To see the editor white spaces, enable Toggle Render Whitespace.
 		"editorWhitespace.foreground": "#FBFAFB1A",
@@ -203,7 +217,7 @@
 		"inputValidation.infoBackground": "#2A2E63",
 		"inputValidation.infoBorder": "#2A2E63",
 		"inputValidation.warningBackground": "#2A2E63",
-		"inputValidation.warningBorder": "#3FC4FF",
+		"inputValidation.warningBorder": "#FFC46B",
 		"inputOption.activeBackground": "#454CB8",
 
 		// Lists and Trees.
@@ -314,8 +328,8 @@
 		"terminal.ansiBrightMagenta": "#B79CFF",
 		"terminal.ansiBrightCyan": "#7FE7FF",
 		"terminal.ansiBrightWhite": "#FBFAFB",
-		"terminalCursor.background": "#3FC4FF",
-		"terminalCursor.foreground": "#3FC4FF",
+		"terminalCursor.background": "#12142E",
+		"terminalCursor.foreground": "#FFD93D",
 
 		// Git VS Code theme Colors used for file labels and the SCM viewlet.
 		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_git-colors

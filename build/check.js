@@ -17,6 +17,11 @@ const RECESSIVE = 3.0;
 
 const RECESSIVE_SCOPES = /COMMENTS|Comment Punctuation|Useless stuff|Punctuation —|invalid/i;
 
+// For the diff surfaces, comments stay in the running — they are as likely as
+// anything else to sit on a changed line. Only the deliberately-invisible
+// tokens are excluded there.
+const INVISIBLE_SCOPES = /Useless stuff|Punctuation —|invalid/i;
+
 const load = (p) => parse(fs.readFileSync(p, 'utf8'));
 
 function rgb(hex) {
@@ -33,6 +38,16 @@ function flatten(hex, over) {
   const [r, g, b] = rgb(hex);
   const [br, bg, bb] = rgb(over);
   return [r * a + br * (1 - a), g * a + bg * (1 - a), b * a + bb * (1 - a)];
+}
+
+/** Flatten a translucent colour onto an opaque one, as an opaque hex. */
+function composite(hex, over) {
+	return (
+		'#' +
+		flatten(hex, over)
+			.map((c) => Math.round(c).toString(16).padStart(2, '0'))
+			.join('')
+	);
 }
 
 const luminance = ([r, g, b]) =>
@@ -102,6 +117,92 @@ function report(label, themePath, upstreamPath) {
       `    ${regressed ? '\x1b[31m✗\x1b[0m' : '\x1b[33m·\x1b[0m'} ${name.slice(0, 52).padEnd(54)} ${fg} ${c.toFixed(2)}:1 ` +
       `(target ${bar})` + (ref ? `  SOP ${ref.toFixed(2)}:1` : '')
     );
+  }
+
+  // Syntax has to survive sitting on a diff wash, not just the bare editor
+  // background — that is where a too-strong wash actually bites. VS Code paints
+  // the line wash first and the changed-word wash over it, so they composite in
+  // that order here. The bar is upstream measured the same way, not an absolute:
+  // Shades of Purple's own diff wash is the thing to beat.
+  const worstOn = (theme, surface) => {
+    let w = null;
+    for (const tok of theme.tokenColors) {
+      const fg = tok.settings.foreground;
+      if (!fg || INVISIBLE_SCOPES.test(tok.name || '')) continue;
+      const c = contrast(fg, surface);
+      if (!w || c < w[1]) w = [tok.name || '(unnamed)', c, fg];
+    }
+    return w;
+  };
+
+  const DIFF = [
+    ['added', 'diffEditor.insertedLineBackground', 'diffEditor.insertedTextBackground'],
+    ['removed', 'diffEditor.removedLineBackground', 'diffEditor.removedTextBackground'],
+  ];
+
+  for (const [label, lineKey, wordKey] of DIFF) {
+    const word = t.colors[wordKey];
+    if (!word) continue;
+    const line = t.colors[lineKey];
+    const surface = composite(word, line ? composite(line, bg) : bg);
+    const mine = worstOn(t, surface);
+    const refWash = u.colors[wordKey];
+    const ref = refWash ? worstOn(u, composite(refWash, uBg)) : null;
+    const ok = !ref || mine[1] >= ref[1];
+    if (!ok) failures++;
+    console.log(
+      `  ${ok ? '\x1b[32m✓\x1b[0m' : '\x1b[31m✗\x1b[0m'} Diff ${label.padEnd(8)} on ${surface} — worst syntax ` +
+      `${mine[1].toFixed(2)}:1 ${mine[2]}` + (ref ? `   (SOP ${ref[1].toFixed(2)}:1)` : '')
+    );
+  }
+
+  // Line numbers are drawn on the diff gutter, so its wash has a ceiling.
+  for (const [label, key] of [
+    ['added', 'diffEditorGutter.insertedLineBackground'],
+    ['removed', 'diffEditorGutter.removedLineBackground'],
+  ]) {
+    const wash = t.colors[key];
+    if (!wash) continue;
+    const c = contrast(t.colors['editorLineNumber.foreground'], composite(wash, bg));
+    const ok = c >= RECESSIVE;
+    if (!ok) failures++;
+    console.log(
+      `  ${ok ? '\x1b[32m✓\x1b[0m' : '\x1b[31m✗\x1b[0m'} Diff gutter ${label.padEnd(8)} — line number ${c.toFixed(2)}:1 (target ${RECESSIVE})`
+    );
+  }
+
+  // The caret is a graphical object: 3:1 against the editor background. The
+  // glyph it covers is text, so it needs the full 4.5:1 against the caret.
+  const caret = t.colors['editorCursor.foreground'];
+  const under = t.colors['editorCursor.background'];
+  if (caret) {
+    const c = contrast(caret, bg);
+    const ok = c >= RECESSIVE;
+    if (!ok) failures++;
+    console.log(`  ${ok ? '\x1b[32m✓\x1b[0m' : '\x1b[31m✗\x1b[0m'} Caret ${caret} on editor bg — ${c.toFixed(2)}:1 (target ${RECESSIVE})`);
+  }
+  if (caret && under) {
+    const c = contrast(under, caret);
+    const ok = c >= AA;
+    if (!ok) failures++;
+    console.log(`  ${ok ? '\x1b[32m✓\x1b[0m' : '\x1b[31m✗\x1b[0m'} Glyph under caret ${under} — ${c.toFixed(2)}:1 (target ${AA})`);
+  }
+
+  // Error / warning / info must stay apart from each other.
+  const severity = [
+    ['error', t.colors['editorError.foreground']],
+    ['warning', t.colors['editorWarning.foreground']],
+    ['info', t.colors['editorInfo.foreground']],
+  ].filter(([, v]) => v);
+  for (let i = 0; i < severity.length; i++) {
+    for (let j = i + 1; j < severity.length; j++) {
+      const c = contrast(composite(severity[i][1], bg), composite(severity[j][1], bg));
+      const ok = c >= 1.3;
+      if (!ok) failures++;
+      console.log(
+        `  ${ok ? '\x1b[32m✓\x1b[0m' : '\x1b[31m✗\x1b[0m'} Severity ${severity[i][0]} vs ${severity[j][0]} — ${c.toFixed(2)}:1 apart`
+      );
+    }
   }
 }
 

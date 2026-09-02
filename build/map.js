@@ -86,28 +86,97 @@ const base = {
  * chrome, text and remaining syntax hues are shared with the base themes.
  */
 const godspeed = {
-  'FAD000': '#3FC4FF', // signature — deep electric blue
-  'FFC600': '#3FC4FF',
-  'FFFF03': '#5AD4FF',
-  'FFEE80': '#C9BFFF', // pale lilac takes over the pale-gold slot
-  'FAEFA5': '#DCD6F5',
-  'FFB454': '#7FB4FF',
+	'FAD000': p.electric,   // signature — the aura
+	'FFC600': p.electric,
+	'FFFF03': p.electricHi,
+	'FFEE80': p.iceLilac,   // pale lilac takes over the pale-gold slot
+	'FAEFA5': p.iceDim,
+	'FFB454': p.periwinkle,
 };
+
+// Diff washes. Quiet lines, loud words: the whole changed line gets a faint
+// tint so a diff stays scannable, and the words that actually changed get a
+// strong one. Alphas are hex on 0–255.
+// Every alpha here is the strongest value that still passes `npm run check`;
+// they were picked by measuring, not by eye.
+const LINE_WASH = '0F';   //  6% — marks the line, cheap enough to read through
+const WORD_WASH = '1A';   // 10% — painted over the line wash, so ~15% in total
+const GUTTER_WASH = '26'; // 15% — line numbers sit on this, so it cannot go higher
+const RULER = 'CC';       // 80% — scrollbar marks, nothing drawn on top of them
+const CLEAR = '#00000000';
 
 /**
  * Deliberate departures from Shades of Purple, applied to `colors` after the
- * re-tint. Kept short on purpose — everything else is a straight recolour.
+ * re-tint. Everything not listed here is a straight recolour of upstream.
  */
-const overrides = (accent) => ({
-  // Put the Zoldyck indigo where it is seen most: the selected row in the
-  // explorer, the quick-open list, every tree. Upstream reuses the editor
-  // background here, which reads as barely-selected.
-  'list.activeSelectionBackground': p.zoldyck,
-  'list.activeSelectionForeground': p.snow,
-  'list.inactiveSelectionBackground': p.zoldyck + '80',
-  // Upstream leaves this unset, so the active line number falls back to the
-  // same muted tone as the rest and the cursor row is hard to find.
-  'editorLineNumber.activeForeground': accent,
-});
+const overrides = ({ accent }) => {
+	const signature = accent === 'godspeed' ? p.electric : p.lightning;
+
+	// The caret takes the pole opposite the signature accent so it never gets
+	// lost mid-line: an electric arc against the gold cuts, Narukami gold
+	// against the blue ones. Upstream uses the accent for both, which makes the
+	// caret hard to find in a line full of entities.
+	const caret = accent === 'godspeed' ? p.lightning : p.arc;
+
+	return {
+		// ── Selection ─────────────────────────────────────────────────────────
+		// Put the Zoldyck indigo where it is seen most: the selected row in the
+		// explorer, the quick-open list, every tree. Upstream reuses the editor
+		// background here, which reads as barely-selected.
+		'list.activeSelectionBackground': p.zoldyck,
+		'list.activeSelectionForeground': p.snow,
+		'list.inactiveSelectionBackground': p.zoldyck + '80',
+
+		// Upstream leaves this unset, so the active line number falls back to the
+		// same muted tone as the rest and the cursor row is hard to find.
+		'editorLineNumber.activeForeground': signature,
+
+		// ── Caret ─────────────────────────────────────────────────────────────
+		'editorCursor.foreground': caret,
+		'terminalCursor.foreground': caret,
+		// The glyph *under* a block caret. Upstream sets the terminal one to the
+		// caret's own colour, which hides the character completely.
+		'editorCursor.background': p.underGlyph,
+		'terminalCursor.background': p.underGlyph,
+
+		// ── Severity ──────────────────────────────────────────────────────────
+		// Red, amber, violet — three hues that stay apart in both cuts. Upstream
+		// paints warnings with the signature accent, so in the Godspeed variants
+		// a warning is the same blue as the code it is warning about.
+		'editorWarning.foreground': p.amber,
+		'editorMarkerNavigationWarning.background': p.amber,
+		'inputValidation.warningBorder': p.amber,
+		'editorInfo.foreground': p.violet,
+
+		// ── Diff ──────────────────────────────────────────────────────────────
+		// Electric blue for added, magenta for removed. The pair stays legible
+		// with red-green colour blindness, which a green/red diff does not, and
+		// blue reads as "new energy" on a theme built out of lightning.
+		'diffEditor.insertedLineBackground': p.electric + LINE_WASH,
+		'diffEditor.insertedTextBackground': p.electric + WORD_WASH,
+		'diffEditor.removedLineBackground': p.magenta + LINE_WASH,
+		'diffEditor.removedTextBackground': p.magenta + WORD_WASH,
+		'diffEditorGutter.insertedLineBackground': p.electric + GUTTER_WASH,
+		'diffEditorGutter.removedLineBackground': p.magenta + GUTTER_WASH,
+		'diffEditorOverview.insertedForeground': p.electric,
+		'diffEditorOverview.removedForeground': p.magenta,
+		// The word wash already marks the change; a border on top of it just
+		// adds noise.
+		'diffEditor.insertedTextBorder': CLEAR,
+		'diffEditor.removedTextBorder': CLEAR,
+		// The rule between the two panes — the turtleneck plum, one of the five
+		// palette anchors.
+		'diffEditor.border': p.plum,
+
+		// ── Change marks outside the diff editor ──────────────────────────────
+		// So a change reads the same colour wherever you meet it: the gutter of
+		// an ordinary editor, and the scrollbar overview.
+		'editorGutter.addedBackground': p.electric,
+		'editorGutter.deletedBackground': p.magenta,
+		'editorOverviewRuler.addedForeground': p.electric + RULER,
+		'editorOverviewRuler.deletedForeground': p.magenta + RULER,
+		'editorOverviewRuler.modifiedForeground': p.iris + RULER,
+	};
+};
 
 module.exports = { base, godspeed, overrides };

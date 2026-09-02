@@ -61,6 +61,17 @@ module.exports = {
   blood:     '#F0473F', // errors
   salmon:    '#F67B77', // deletions
 
+  // ── The Godspeed cut ──────────────────────────────────────────────────────
+  electric:  '#3FC4FF', // his aura — signature accent of the Godspeed variants
+  electricHi:'#5AD4FF',
+  iceLilac:  '#C9BFFF', // takes the pale-gold slot when the accent goes cool
+  iceDim:    '#DCD6F5',
+  periwinkle:'#7FB4FF',
+
+  // ── Cursor ────────────────────────────────────────────────────────────────
+  arc:       '#62F5EC', // the caret — an electric arc, cooler than any syntax hue
+  underGlyph:'#12142E', // the character sitting under a block caret
+
   // ── Muted / structural ────────────────────────────────────────────────────
   mist:      '#A9A3D6', // inactive foreground, line numbers
   haze:      '#CFCAEC',

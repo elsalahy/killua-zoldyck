@@ -80,13 +80,39 @@ The main syntax moves:
 
 ### Departures from upstream
 
-Three, everything else is a straight recolour:
+Everything else is a straight recolour. These are the places the theme
+deliberately disagrees with Shades of Purple, all of them in `build/map.js`:
 
-- `list.activeSelectionBackground` is the Zoldyck indigo. Upstream reuses the
-  editor background here, which reads as barely-selected.
-- `list.inactiveSelectionBackground` follows it at 50%.
-- `editorLineNumber.activeForeground` is the signature accent. Upstream leaves
-  it unset, so the cursor's line number is as muted as every other.
+**Selection.** `list.activeSelectionBackground` is the Zoldyck indigo, with
+`list.inactiveSelectionBackground` following at 50%. Upstream reuses the editor
+background here, which reads as barely-selected.
+
+**The caret.** It takes the pole opposite the signature accent — an electric arc
+`#62F5EC` against the gold cuts, Narukami gold against the blue ones — so it
+never disappears into a line full of entities. Upstream uses the accent for
+both. `editorCursor.background` and `terminalCursor.background` set the glyph
+*under* a block caret; upstream paints the terminal one in the caret's own
+colour, which hides the character completely.
+
+**Severity.** Red, amber and violet for error, warning and info, in every
+variant. Upstream paints warnings with the signature accent, so in the Godspeed
+cuts a warning is the same blue as the code it is warning about.
+`editorLineNumber.activeForeground` takes the accent instead — upstream leaves
+it unset, so the caret's own line number is as muted as every other.
+
+**Diff.** Electric blue for added, magenta for removed, rather than green and
+red. The pair stays distinguishable with red-green colour blindness, and blue
+reads as new energy on a theme built out of lightning. The line takes a faint
+wash, the words that actually changed take a stronger one, and the diff gutter
+takes a third; `editorGutter` and the overview ruler follow the same two
+colours so a change reads the same wherever you meet it. The rule between the
+two panes is the turtleneck plum.
+
+Every alpha in that last group is the strongest value that still passes
+`npm run check`, which scores syntax sitting *on* each wash — composited the
+way VS Code paints it, line first and changed word over the top — against what
+Shades of Purple's own diff wash achieves. They were measured, not eyeballed:
+the first values tried were roughly twice as strong and failed.
 
 ## The preview page
 

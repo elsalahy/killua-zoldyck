@@ -67,8 +67,7 @@ function build(variant) {
   out = out.replace(/("name"\s*:\s*)"Shades of Purple[^"]*"/, `$1"${variant.label}"`);
 
   // 3. Deliberate departures from upstream.
-  const accentHex = table['FAD000'];
-  for (const [key, value] of Object.entries(overrides(accentHex))) {
+  for (const [key, value] of Object.entries(overrides({ accent: variant.accent }))) {
     out = upsertColor(out, key, value);
   }
 
