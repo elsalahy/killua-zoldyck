@@ -182,7 +182,196 @@ const overrides = ({ accent }) => {
 		'editorOverviewRuler.addedForeground': p.electric + RULER,
 		'editorOverviewRuler.deletedForeground': p.magenta + RULER,
 		'editorOverviewRuler.modifiedForeground': p.iris + RULER,
+
+		// ── The terminal ──────────────────────────────────────────────────────
+		// Six of upstream's bright slots were byte-identical to their normal
+		// counterpart, so bright-for-emphasis silently did nothing. Worse, the
+		// accent re-cut dragged ansiYellow with it: in the Godspeed variants
+		// yellow terminal output came out blue. Setting all sixteen explicitly
+		// fixes both, and keeps the ramp identical across all four variants —
+		// ANSI is a protocol, not a mood.
+		'terminal.ansiBlack': p.ansiBlack,
+		'terminal.ansiRed': p.ansiRed,
+		'terminal.ansiGreen': p.ansiGreen,
+		'terminal.ansiYellow': p.ansiYellow,
+		'terminal.ansiBlue': p.ansiBlue,
+		'terminal.ansiMagenta': p.ansiMagenta,
+		'terminal.ansiCyan': p.ansiCyan,
+		'terminal.ansiWhite': p.ansiWhite,
+		'terminal.ansiBrightBlack': p.ansiBrightBlack,
+		'terminal.ansiBrightRed': p.ansiBrightRed,
+		'terminal.ansiBrightGreen': p.ansiBrightGreen,
+		'terminal.ansiBrightYellow': p.ansiBrightYellow,
+		'terminal.ansiBrightBlue': p.ansiBrightBlue,
+		'terminal.ansiBrightMagenta': p.ansiBrightMagenta,
+		'terminal.ansiBrightCyan': p.ansiBrightCyan,
+		'terminal.ansiBrightWhite': p.ansiBrightWhite,
+
+		'terminal.selectionBackground': p.zoldyck + '99',
+		'terminal.inactiveSelectionBackground': p.zoldyck + '4D',
+		'terminal.findMatchBackground': p.ember + '66',
+		'terminal.findMatchHighlightBackground': p.ember + '33',
+		'terminal.hoverHighlightBackground': p.mist + '1A',
+		'terminal.border': p.shadow,
+		'terminal.tab.activeBorder': signature,
+		// Shell integration draws a mark beside each command in the gutter.
+		'terminalCommandDecoration.successBackground': p.grass,
+		'terminalCommandDecoration.errorBackground': p.blood,
+		'terminalCommandDecoration.defaultBackground': p.smoke,
+		'terminalCommandGuide.foreground': p.zoldyck,
+		'terminalStickyScroll.background': p.night,
+		'terminalStickyScrollHover.background': p.surface1,
+		'terminalOverviewRuler.cursorForeground': caret,
+		'terminalOverviewRuler.findMatchForeground': p.ember,
+
+		// ── Bracket pairs ─────────────────────────────────────────────────────
+		// On by default in VS Code, and unset upstream, so brackets fell back to
+		// VS Code's own gold/orchid/blue and quietly clashed. Six hues from the
+		// palette, each clearing AA on both editor backgrounds and at least
+		// ΔE 20 from the other five. The first takes the signature accent so the
+		// two cuts stay distinct.
+		'editorBracketHighlight.foreground1': signature,
+		'editorBracketHighlight.foreground2': p.godspeed,
+		'editorBracketHighlight.foreground3': p.orchid,
+		'editorBracketHighlight.foreground4': p.mint,
+		'editorBracketHighlight.foreground5': p.violet,
+		'editorBracketHighlight.foreground6': p.rose,
+		'editorBracketHighlight.unexpectedBracket.foreground': p.blood,
+		'editorBracketPairGuide.activeBackground1': signature + '80',
+		'editorBracketPairGuide.activeBackground2': p.godspeed + '80',
+		'editorBracketPairGuide.activeBackground3': p.orchid + '80',
+		'editorBracketPairGuide.activeBackground4': p.mint + '80',
+		'editorBracketPairGuide.activeBackground5': p.violet + '80',
+		'editorBracketPairGuide.activeBackground6': p.rose + '80',
+		'editorBracketPairGuide.background1': signature + '33',
+		'editorBracketPairGuide.background2': p.godspeed + '33',
+		'editorBracketPairGuide.background3': p.orchid + '33',
+		'editorBracketPairGuide.background4': p.mint + '33',
+		'editorBracketPairGuide.background5': p.violet + '33',
+		'editorBracketPairGuide.background6': p.rose + '33',
+
+		// ── Surfaces VS Code grew after upstream stopped ──────────────────────
+		'editorStickyScroll.background': p.surface2,
+		'editorStickyScrollHover.background': p.surface1,
+		'editorStickyScroll.border': p.zoldyck,
+		'editorStickyScroll.shadow': p.black + '66',
+		// Inlay hints are annotations, not code: legible, clearly not typed.
+		'editorInlayHint.background': p.zoldyck + '59',
+		'editorInlayHint.foreground': p.mist,
+		'editorInlayHint.typeBackground': p.zoldyck + '59',
+		'editorInlayHint.typeForeground': p.mint,
+		'editorInlayHint.parameterBackground': p.zoldyck + '59',
+		'editorInlayHint.parameterForeground': p.godspeed,
+		// Inline AI suggestions — has to read as "not yours yet".
+		'editorGhostText.foreground': p.smoke,
+		'editorLightBulb.foreground': p.lightning,
+		'editorLightBulbAutoFix.foreground': p.mint,
+		'editorLightBulbAi.foreground': p.godspeed,
+		'editorWhitespace.foreground': p.dim,
+		'editorIndentGuide.background1': p.dim + '80',
+		'editorIndentGuide.activeBackground1': p.smoke,
+		'editorUnnecessaryCode.opacity': p.black + 'A0',
+
+		'minimap.findMatchHighlight': p.ember,
+		'minimap.selectionHighlight': p.zoldyck,
+		'minimap.errorHighlight': p.blood,
+		'minimap.warningHighlight': p.amber,
+		'minimapSlider.background': p.mist + '26',
+		'minimapSlider.hoverBackground': p.mist + '40',
+		'minimapSlider.activeBackground': p.mist + '59',
+		'minimapGutter.addedBackground': p.electric,
+		'minimapGutter.modifiedBackground': p.iris,
+		'minimapGutter.deletedBackground': p.magenta,
+
+		'breadcrumb.foreground': p.mist,
+		'breadcrumb.focusForeground': p.snow,
+		'breadcrumb.activeSelectionForeground': signature,
+		'breadcrumbPicker.background': p.sidebar,
+
+		// ── The rest of the diff story ────────────────────────────────────────
+		// Moved code gets its own hue: it is neither added nor removed, and
+		// painting it either way is a lie about what happened.
+		'diffEditor.move.border': p.violet + '99',
+		'diffEditor.moveActive.border': p.violet,
+		'diffEditor.diagonalFill': p.dim + '66',
+		'diffEditor.unchangedRegionBackground': p.night,
+		'diffEditor.unchangedRegionForeground': p.mist,
+		'diffEditor.unchangedCodeBackground': p.chrome + '80',
+		'multiDiffEditor.background': p.chrome,
+		'multiDiffEditor.headerBackground': p.sidebar,
+		'multiDiffEditor.border': p.shadow,
+
+		// The three-way merge editor was entirely unstyled.
+		'merge.border': p.plum,
+		'merge.commonContentBackground': p.dim + '40',
+		'merge.commonHeaderBackground': p.dim + '66',
+		'mergeEditor.change.background': p.addedGround + LINE_WASH,
+		'mergeEditor.change.word.background': p.addedGround + WORD_WASH,
+		'mergeEditor.changeBase.background': p.removedGround + LINE_WASH,
+		'mergeEditor.changeBase.word.background': p.removedGround + WORD_WASH,
+		'mergeEditor.conflict.unhandledUnfocused.border': p.amber + '99',
+		'mergeEditor.conflict.unhandledFocused.border': p.amber,
+		'mergeEditor.conflict.handledUnfocused.border': p.mint + '66',
+		'mergeEditor.conflict.handledFocused.border': p.mint,
+		'mergeEditor.conflict.handled.minimapOverViewRuler': p.mint,
+		'mergeEditor.conflict.unhandled.minimapOverViewRuler': p.amber,
+		'mergeEditor.conflictingLines.background': p.amber + '26',
+
+		'inlineChat.background': p.sidebar,
+		'inlineChat.border': p.zoldyck,
+		'inlineChat.shadow': p.black + '66',
+		'inlineChatDiff.inserted': p.addedGround + LINE_WASH,
+		'inlineChatDiff.removed': p.removedGround + LINE_WASH,
+		'chat.requestBackground': p.night,
+		'chat.requestBorder': p.shadow,
+		'chat.slashCommandForeground': signature,
+		'chat.avatarBackground': p.zoldyck,
 	};
 };
 
-module.exports = { base, godspeed, overrides };
+/**
+ * Semantic tokens. Upstream never enabled these, so colouring came from
+ * TextMate scopes alone — regular expressions over text, which routinely
+ * mistake a function call for a variable or miss a type it has no pattern for.
+ * The language server actually knows, and these say what to do with that.
+ *
+ * Every colour here is one the TextMate rules already use for the same idea, so
+ * this sharpens what is already there rather than restyling it: things that
+ * were right stay put, and things the patterns got wrong get corrected.
+ */
+const semantic = ({ accent }) => {
+	const signature = accent === 'godspeed' ? p.electric : p.lightning;
+	return {
+		// Types and their family — the `support` mint the scopes already use.
+		namespace: p.violet,
+		class: p.mint,
+		interface: p.mint,
+		struct: p.mint,
+		enum: p.mint,
+		type: p.mint,
+		typeParameter: p.mint,
+
+		// Callables — the `entity` colour. This is the biggest correction: the
+		// scopes miss plenty of call sites that the language server resolves.
+		function: signature,
+		method: signature,
+
+		parameter: p.godspeed,
+		variable: p.lavender,
+		property: p.lavender,
+		enumMember: p.rose,
+
+		decorator: p.orchid,
+		event: p.orchid,
+		macro: p.orchid,
+		label: p.mist,
+
+		// Built-ins — console, Math, Promise — read as library, not as yours.
+		'*.defaultLibrary': p.mint,
+		// Marked deprecated by the language server. No colour change, so it
+		// still reads as whatever it is; it just also reads as on the way out.
+		'*.deprecated': { strikethrough: true },
+	};
+};
+
+module.exports = { base, godspeed, overrides, semantic };

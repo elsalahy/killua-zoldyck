@@ -9,7 +9,7 @@
 const fs = require('fs');
 const path = require('path');
 const { parse } = require('./jsonc');
-const { base, godspeed, overrides } = require('./map');
+const { base, godspeed, overrides, semantic } = require('./map');
 
 const ROOT = path.join(__dirname, '..');
 const UPSTREAM = path.join(ROOT, 'upstream');
@@ -71,6 +71,16 @@ function build(variant) {
     out = upsertColor(out, key, value);
   }
 
+  // 4. Semantic highlighting, which upstream never turned on.
+  const tokens = semantic({ accent: variant.accent });
+  const body = Object.entries(tokens)
+    .map(([k, v]) => `\t\t"${k}": ${typeof v === 'string' ? `"${v}"` : JSON.stringify(v)}`)
+    .join(',\n');
+  out = out.replace(
+    /(\n\t"colors"\s*:\s*\{)/,
+    `\n\t"semanticHighlighting": true,\n\t"semanticTokenColors": {\n${body}\n\t},\n\t"colors": {`
+  );
+
   // 4. Credit the source in the file itself.
   out = out.replace(
     /^\{\n/,
@@ -85,8 +95,10 @@ function build(variant) {
   // 5. Sanity-check the result.
   const theme = parse(out);
   if (theme.name !== variant.label) throw new Error(`${variant.slug}: rename failed`);
+  if (theme.semanticHighlighting !== true) throw new Error(`${variant.slug}: semantic highlighting not enabled`);
   const values = [
     ...Object.entries(theme.colors),
+    ...Object.entries(theme.semanticTokenColors),
     ...theme.tokenColors.flatMap((t) => Object.entries(t.settings)),
   ];
   for (const [key, value] of values) {
@@ -98,14 +110,19 @@ function build(variant) {
 
   const dest = path.join(OUT, `${variant.slug}-color-theme.json`);
   fs.writeFileSync(dest, out);
-  return { dest, colors: Object.keys(theme.colors).length, tokens: theme.tokenColors.length };
+  return {
+    dest,
+    colors: Object.keys(theme.colors).length,
+    tokens: theme.tokenColors.length,
+    semanticCount: Object.keys(theme.semanticTokenColors).length,
+  };
 }
 
 fs.mkdirSync(OUT, { recursive: true });
 for (const variant of VARIANTS) {
-  const { dest, colors, tokens } = build(variant);
+  const { dest, colors, tokens, semanticCount } = build(variant);
   console.log(
-    `${variant.label.padEnd(36)} ${colors} colours, ${tokens} token rules  →  themes/${path.basename(dest)}`
+    `${variant.label.padEnd(36)} ${colors} colours, ${tokens} token rules, ${semanticCount} semantic  →  themes/${path.basename(dest)}`
   );
 }
 

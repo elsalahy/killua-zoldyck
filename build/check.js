@@ -227,6 +227,66 @@ function report(label, themePath, upstreamPath) {
     console.log(`  ${ok ? '\x1b[32m✓\x1b[0m' : '\x1b[31m✗\x1b[0m'} Glyph under caret ${under} — ${c.toFixed(2)}:1 (target ${AA})`);
   }
 
+  // The sixteen ANSI colours. Upstream shipped six bright slots byte-identical
+  // to their normal counterpart, which is invisible until you notice that
+  // bright-for-emphasis stopped meaning anything. Three properties, all checked:
+  // readable on the terminal background, each bright distinct from its normal,
+  // and no two of the sixteen confusable with each other.
+  const ANSI_NAMES = ['Black', 'Red', 'Green', 'Yellow', 'Blue', 'Magenta', 'Cyan', 'White'];
+  const ansi = [];
+  for (const n of ANSI_NAMES) ansi.push([n, t.colors['terminal.ansi' + n]]);
+  for (const n of ANSI_NAMES) ansi.push(['Bright' + n, t.colors['terminal.ansiBright' + n]]);
+  const termBg = t.colors['terminal.background'];
+
+  if (ansi.every(([, v]) => v)) {
+    // Black is a background slot, so it is exempt from the readability bar.
+    const dim = ansi.filter(([n, v]) => n !== 'Black' && contrast(v, termBg) < AA);
+    const twins = ANSI_NAMES.filter(
+      (n) => deltaE(t.colors['terminal.ansi' + n], t.colors['terminal.ansiBright' + n]) < 12
+    );
+    const confusable = [];
+    for (let i = 0; i < ansi.length; i++)
+      for (let j = i + 1; j < ansi.length; j++) {
+        const [na, va] = ansi[i];
+        const [nb, vb] = ansi[j];
+        if (nb === 'Bright' + na) continue;
+        if (deltaE(va, vb) < 15) confusable.push(`${na}/${nb}`);
+      }
+    const ok = !dim.length && !twins.length && !confusable.length;
+    if (!ok) failures++;
+    console.log(
+      `  ${ok ? '\x1b[32m✓\x1b[0m' : '\x1b[31m✗\x1b[0m'} ANSI 16 — ` +
+      (ok
+        ? `all readable on ${termBg}, every bright distinct, none confusable`
+        : [
+            dim.length ? `dim: ${dim.map(([n]) => n).join(', ')}` : '',
+            twins.length ? `bright == normal: ${twins.join(', ')}` : '',
+            confusable.length ? `confusable: ${confusable.join(', ')}` : '',
+          ].filter(Boolean).join('; '))
+    );
+  }
+
+  // Bracket pair colours are on by default in VS Code, so an unset ramp is not
+  // "no brackets" — it is VS Code's own colours over your palette.
+  const ramp = [1, 2, 3, 4, 5, 6].map((i) => t.colors['editorBracketHighlight.foreground' + i]);
+  if (ramp.every(Boolean)) {
+    let worst = Infinity;
+    for (const c of ramp) worst = Math.min(worst, contrast(c, bg));
+    let closest = Infinity;
+    let pair = '';
+    for (let i = 0; i < ramp.length; i++)
+      for (let j = i + 1; j < ramp.length; j++) {
+        const d = deltaE(ramp[i], ramp[j]);
+        if (d < closest) { closest = d; pair = `${i + 1}/${j + 1}`; }
+      }
+    const ok = worst >= AA && closest >= 20;
+    if (!ok) failures++;
+    console.log(
+      `  ${ok ? '\x1b[32m✓\x1b[0m' : '\x1b[31m✗\x1b[0m'} Bracket ramp — worst ${worst.toFixed(2)}:1, ` +
+      `closest pair ${pair} ΔE ${closest.toFixed(0)} (targets ${AA}:1 and ΔE 20)`
+    );
+  }
+
   // Error / warning / info must stay apart from each other.
   const severity = [
     ['error', t.colors['editorError.foreground']],

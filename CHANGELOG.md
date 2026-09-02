@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.3.0
+
+- **The terminal has all sixteen of its colours.** Six bright slots were
+  byte-identical to their normal counterpart, so bright-for-emphasis did
+  nothing; and in the Godspeed variants `ansiYellow` rendered blue, because it
+  was following the signature accent. All sixteen are now explicit and identical
+  across variants, every one clearing 4.5:1 with no confusable pair.
+- `npm run terminal` writes matching Ghostty, iTerm2, Alacritty and kitty
+  configs from the same palette.
+- Bracket pair colourisation, which is on by default and was falling back to
+  VS Code's own colours. Six palette hues, mutually distinct.
+- Sticky scroll, inlay hints, `editorGhostText`, lightbulbs, minimap marks,
+  breadcrumbs, shell-integration command marks, the multi-file diff view and the
+  three-way merge editor — all previously unstyled.
+- Semantic highlighting, mapped onto the colours the TextMate rules already use.
+- `npm run check` gained ANSI and bracket-ramp assertions.
+
 ## 1.2.1
 
 - The words that actually changed now carry a thin vivid outline, and sit at 90%

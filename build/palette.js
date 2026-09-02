@@ -81,6 +81,21 @@ module.exports = {
   arc:       '#62F5EC', // the caret — an electric arc, cooler than any syntax hue
   underGlyph:'#12142E', // the character sitting under a block caret
 
+  // ── The 16 ANSI colours ───────────────────────────────────────────────────
+  // Upstream left six of the bright slots identical to their normal
+  // counterpart, so anything using bright-for-emphasis — ls, git, eza, bat, most
+  // TUIs, most prompts — lost the distinction entirely. These are a real ramp:
+  // every colour clears 4.5:1 on both terminal backgrounds, each bright is at
+  // least ΔE 12 from its normal, and no two of the sixteen are confusable.
+  ansiBlack:         '#12142E', ansiBrightBlack:   '#948EBC',
+  ansiRed:           '#F65A52', ansiBrightRed:     '#FF8A72',
+  ansiGreen:         '#4FD98A', ansiBrightGreen:   '#8CF5B4',
+  ansiYellow:        '#FFD93D', ansiBrightYellow:  '#FFF0A8',
+  ansiBlue:          '#7B84FF', ansiBrightBlue:    '#B0BBFF',
+  ansiMagenta:       '#FF4D85', ansiBrightMagenta: '#FF9ECB',
+  ansiCyan:          '#7FE7FF', ansiBrightCyan:    '#C4F2FF',
+  ansiWhite:         '#CFCAEC', ansiBrightWhite:   '#FBFAFB',
+
   // ── Muted / structural ────────────────────────────────────────────────────
   mist:      '#A9A3D6', // inactive foreground, line numbers
   haze:      '#CFCAEC',

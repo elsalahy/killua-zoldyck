@@ -11,6 +11,7 @@ cd "$(dirname "$0")"
 echo "==> Building themes"
 node build/build.js
 node build/icon.js
+node build/terminal.js
 
 echo
 echo "==> Packaging"

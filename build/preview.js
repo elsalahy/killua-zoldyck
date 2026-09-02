@@ -89,6 +89,15 @@ function extract(theme) {
     'diff-border': at('diffEditor.border', 'transparent'),
     'diff-edge-add': at('diffEditor.insertedTextBorder', 'transparent'),
     'diff-edge-del': at('diffEditor.removedTextBorder', 'transparent'),
+    'term-bg': at('terminal.background'),
+    'term-fg': at('terminal.foreground'),
+    // The sixteen ANSI colours, for the terminal strip.
+    ...Object.fromEntries(
+      ['Black', 'Red', 'Green', 'Yellow', 'Blue', 'Magenta', 'Cyan', 'White'].flatMap((n) => [
+        ['ansi-' + n.toLowerCase(), at('terminal.ansi' + n)],
+        ['ansi-bright-' + n.toLowerCase(), at('terminal.ansiBright' + n)],
+      ])
+    ),
     // Syntax
     'c': tok('comment'),
     'k': tok('keyword'),
@@ -157,6 +166,15 @@ function renderCode(sample) {
 }
 
 const LINES = renderCode(SAMPLE);
+
+// Normal above bright, so a pair that is secretly identical is obvious.
+const ANSI_SWATCHES = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white']
+	.map(
+		(n) =>
+			`<div class="sw2"><i style="background:var(--ansi-${n})"></i>` +
+			`<i style="background:var(--ansi-bright-${n})"></i><span>${n}</span></div>`
+	)
+	.join('');
 
 // The same method, one hunk deep. ‹…› wraps the words that actually changed,
 // which is what VS Code paints the strong wash on.
@@ -493,6 +511,27 @@ const HEAD = `<meta charset="utf-8">
 	.diff .dl.add .w { background: var(--diff-word-add); box-shadow: inset 0 0 0 1px var(--diff-edge-add); }
 	.diff .dl.del .w { background: var(--diff-word-del); box-shadow: inset 0 0 0 1px var(--diff-edge-del); }
 
+	.term {
+		border-radius: 12px; box-shadow: var(--mock-shadow); overflow: hidden;
+		background: var(--term-bg); color: var(--term-fg);
+		font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+		font-size: 12.5px; padding: 14px 16px 16px;
+		--ease: 260ms cubic-bezier(.4, 0, .2, 1);
+		transition: background var(--ease), color var(--ease);
+	}
+	.term * { transition: background-color var(--ease), color var(--ease); }
+	@media (prefers-reduced-motion: reduce) { .term, .term * { transition: none; } }
+	.term .line { white-space: pre; line-height: 1.7; overflow-x: auto; }
+	.term .swatches {
+		display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; margin-top: 14px;
+	}
+	.term .sw2 { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+	.term .sw2 i { height: 20px; border-radius: 3px; display: block; }
+	.term .sw2 span {
+		font-size: 9.5px; letter-spacing: .04em; opacity: .62; overflow: hidden;
+		font-family: "Public Sans", sans-serif; text-transform: uppercase; text-overflow: ellipsis;
+	}
+
 	.now {
 		display: flex; align-items: baseline; justify-content: space-between;
 		gap: 16px; flex-wrap: wrap;
@@ -630,6 +669,18 @@ const BODY = `<div class="wrap">
 		<div class="diff" id="diff">${DIFF_LINES.map((l) => `<div class="dl ${l.cls}"><span class="nr">${l.n}</span><span class="sg">${l.sign === ' ' ? '&nbsp;' : l.sign}</span><span class="src">${l.html}</span></div>`).join('')}</div>
 		<p class="note">Blue for added, magenta for removed — a pair that stays apart under red-green colour blindness, which a green/red diff does not. The line carries a faint wash, the words that actually changed carry a strong one, and the gutter takes a third. Every alpha is the strongest value that still keeps syntax and line numbers legible; compare against the original to see that upstream marks the changed words only.</p>
 
+		<h3 style="margin-top:8px">The terminal</h3>
+		<div class="term" id="term">
+			<div class="line"><span style="color:var(--ansi-bright-blue)">~/killua</span> <span style="color:var(--ansi-magenta)">main</span> <span style="color:var(--ansi-bright-cyan)">&#10095;</span> git status <span style="color:var(--ansi-bright-black)">--short</span></div>
+			<div class="line"><span style="color:var(--ansi-yellow)"> M</span> build/palette.js<span style="color:var(--ansi-bright-black)">     tracked, modified</span></div>
+			<div class="line"><span style="color:var(--ansi-bright-red)">??</span> terminal/ghostty/<span style="color:var(--ansi-bright-black)">    untracked</span></div>
+			<div class="line"><span style="color:var(--ansi-bright-blue)">~/killua</span> <span style="color:var(--ansi-magenta)">main</span> <span style="color:var(--ansi-bright-cyan)">&#10095;</span> npm run check</div>
+			<div class="line"><span style="color:var(--ansi-green)">  &#10003;</span> ANSI 16 &#8212; all readable, every bright distinct, none confusable</div>
+			<div class="line"><span style="color:var(--ansi-bright-green)">  &#10003;</span> Bracket ramp &#8212; worst 4.84:1, closest pair &#916;E 22</div>
+			<div class="swatches">${ANSI_SWATCHES}</div>
+		</div>
+		<p class="note">Every terminal colour comes from the same palette, and <code>npm run terminal</code> writes matching Ghostty, iTerm2, Alacritty and kitty configs so the shell looks like the editor outside VS&nbsp;Code too. Each swatch is normal above bright &#8212; upstream had six of those pairs identical, so bright-for-emphasis did nothing.</p>
+
 		<p class="note">The mock reads its colours straight out of the built theme files, so it shows what VS&nbsp;Code will actually render. Hold the compare button to flip the same view back to Shades of Purple at the matching depth.</p>
 	</section>
 
@@ -721,6 +772,7 @@ const BODY = `<div class="wrap">
 
 	const mock = document.getElementById('mock');
 	const diff = document.getElementById('diff');
+	const term = document.getElementById('term');
 	const nowName = document.getElementById('now-name');
 	const nowHex = document.getElementById('now-hex');
 	const compare = document.getElementById('compare');
@@ -740,6 +792,7 @@ const BODY = `<div class="wrap">
 			if (k === 'name' || typeof v !== 'string') continue;
 			mock.style.setProperty('--' + k, v);
 			diff.style.setProperty('--' + k, v);
+			term.style.setProperty('--' + k, v);
 		}
 		nowName.textContent = theme.name;
 		nowHex.textContent = 'editor.background ' + String(theme['editor-bg']).toUpperCase();

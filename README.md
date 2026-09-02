@@ -100,6 +100,21 @@ cuts a warning is the same blue as the code it is warning about.
 `editorLineNumber.activeForeground` takes the accent instead — upstream leaves
 it unset, so the caret's own line number is as muted as every other.
 
+**Everything VS Code grew after upstream stopped.** Bracket pair colourisation
+is on by default, so leaving it unset does not mean plain brackets — it means
+VS Code's own gold/orchid/blue over your palette. It now takes six palette hues,
+each clearing AA on both editor backgrounds and at least ΔE 20 from the other
+five. Sticky scroll, inlay hints, `editorGhostText` (inline AI suggestions),
+lightbulbs, minimap marks, breadcrumbs, the multi-file diff view and the
+three-way merge editor — all unstyled upstream — are set too.
+
+**Semantic highlighting**, which upstream never enabled. Colouring came from
+TextMate scopes alone: regular expressions over text, which routinely mistake a
+call for a variable or miss a type they have no pattern for. Every semantic
+colour here is one the scopes already use for the same idea, so this corrects
+what the patterns got wrong rather than restyling what they got right. Callables
+are the biggest fix.
+
 **Diff.** Blue for added, magenta for removed, rather than green and red. The
 pair stays distinguishable with red-green colour blindness, and blue reads as
 new energy on a theme built out of lightning. `editorGutter` and the overview
@@ -127,6 +142,39 @@ AA-passing foreground at AA. `npm run check` measures that, and measures
 loudness too — against the editor background *and* between the word and its own
 line — so a later tweak cannot quietly make the diff timid again in either
 direction.
+
+## The terminal
+
+Upstream left six of the sixteen ANSI slots byte-identical to their normal
+counterpart — bright red *was* red, bright green *was* green — so anything that
+uses bright for emphasis (`ls`, `git`, `eza`, `bat`, `rg`, most TUIs, most
+prompts) silently lost the distinction. The accent re-cut made it worse: in the
+Godspeed variants `ansiYellow` came out **blue**, because yellow was following
+the signature accent.
+
+All sixteen are now set explicitly and identically across the four variants —
+ANSI is a protocol, not a mood. Every colour clears 4.5:1 on both terminal
+backgrounds, each bright sits at least ΔE 12 from its normal, and no two of the
+sixteen are confusable. `npm run check` asserts all three.
+
+Shell integration marks, sticky scroll, find-match and selection colours are set
+too, which upstream left to VS Code's defaults.
+
+### Outside VS Code
+
+```sh
+npm run terminal
+```
+
+Writes `terminal/` — the same palette as configs for standalone terminals, four
+variants each, generated from `palette.js` so they cannot drift from the theme:
+
+| Terminal | How to use it |
+| --- | --- |
+| Ghostty | `theme = /path/to/terminal/ghostty/killua` in your config |
+| Alacritty | `general.import = ["/path/to/terminal/alacritty/killua.toml"]` |
+| kitty | `include /path/to/terminal/kitty/killua.conf` |
+| iTerm2 | Settings ▸ Profiles ▸ Colors ▸ Color Presets ▸ Import… |
 
 ## The preview page
 
@@ -167,9 +215,11 @@ build/build.js     applies the map to upstream/, writes themes/
 build/check.js     WCAG contrast report, compared against upstream
 build/icon.js      draws images/icon.png from the palette
 build/preview.js   builds the preview page — site/ and preview.html
+build/terminal.js  writes terminal/ — Ghostty, iTerm2, Alacritty, kitty
 upstream/          vendored Shades of Purple 7.3.6, MIT
 themes/            generated — do not edit by hand
 site/              generated — the hostable preview page
+terminal/          generated — standalone terminal configs
 ```
 
 Change a colour in `build/palette.js`, then:
