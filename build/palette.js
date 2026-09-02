@@ -68,6 +68,15 @@ module.exports = {
   iceDim:    '#DCD6F5',
   periwinkle:'#7FB4FF',
 
+  // ── Diff grounds ──────────────────────────────────────────────────────────
+  // These are grounds, not tints. A bright wash lightens the line toward the
+  // text and legibility and loudness end up fighting; a deep, saturated one
+  // keeps the band dark, so it can be far louder AND read better than the
+  // background it replaces. Both are the strongest tone in their hue family
+  // that keeps every AA-passing foreground at AA — see `npm run check`.
+  addedGround:   '#030B63', // deep royal navy — the Zoldyck indigo, driven down
+  removedGround: '#3C021F', // deep wine — the turtleneck plum, driven down
+
   // ── Cursor ────────────────────────────────────────────────────────────────
   arc:       '#62F5EC', // the caret — an electric arc, cooler than any syntax hue
   underGlyph:'#12142E', // the character sitting under a block caret

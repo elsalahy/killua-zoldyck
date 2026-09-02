@@ -18,10 +18,10 @@
 		"diffEditor.insertedTextBorder": "#00000000",
 		"diffEditorOverview.removedForeground": "#FF4D85",
 		"diffEditorOverview.insertedForeground": "#3FC4FF",
-		"diffEditorGutter.removedLineBackground": "#FF4D8526",
-		"diffEditorGutter.insertedLineBackground": "#3FC4FF26",
-		"diffEditor.removedLineBackground": "#FF4D850F",
-		"diffEditor.insertedLineBackground": "#3FC4FF0F",
+		"diffEditorGutter.removedLineBackground": "#3C021FC0",
+		"diffEditorGutter.insertedLineBackground": "#030B63C0",
+		"diffEditor.removedLineBackground": "#3C021F66",
+		"diffEditor.insertedLineBackground": "#030B6366",
 		"editorInfo.foreground": "#B79CFF",
 		"editorCursor.background": "#12142E",
 		"editorLineNumber.activeForeground": "#3FC4FF",
@@ -142,8 +142,8 @@
 
 		// Diff Editor.
 		// https: //code.visualstudio.com/docs/getstarted/theme-color-reference#_diff-editor-colors
-		"diffEditor.insertedTextBackground": "#3FC4FF1A",
-		"diffEditor.removedTextBackground": "#FF4D851A",
+		"diffEditor.insertedTextBackground": "#030B63A6",
+		"diffEditor.removedTextBackground": "#3C021FA6",
 
 		// Editor Groups & Tabs.
 		// "editorGroup.background": "#F0473FF5", // Deprecated in v1.25

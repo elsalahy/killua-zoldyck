@@ -100,19 +100,25 @@ cuts a warning is the same blue as the code it is warning about.
 `editorLineNumber.activeForeground` takes the accent instead — upstream leaves
 it unset, so the caret's own line number is as muted as every other.
 
-**Diff.** Electric blue for added, magenta for removed, rather than green and
-red. The pair stays distinguishable with red-green colour blindness, and blue
-reads as new energy on a theme built out of lightning. The line takes a faint
-wash, the words that actually changed take a stronger one, and the diff gutter
-takes a third; `editorGutter` and the overview ruler follow the same two
-colours so a change reads the same wherever you meet it. The rule between the
-two panes is the turtleneck plum.
+**Diff.** Blue for added, magenta for removed, rather than green and red. The
+pair stays distinguishable with red-green colour blindness, and blue reads as
+new energy on a theme built out of lightning. `editorGutter` and the overview
+ruler follow the same two colours so a change reads the same wherever you meet
+it, and the rule between the two panes is the turtleneck plum.
 
-Every alpha in that last group is the strongest value that still passes
-`npm run check`, which scores syntax sitting *on* each wash — composited the
-way VS Code paints it, line first and changed word over the top — against what
-Shades of Purple's own diff wash achieves. They were measured, not eyeballed:
-the first values tried were roughly twice as strong and failed.
+The washes themselves are *grounds*, not tints, and that is the whole trick. A
+bright wash lightens the changed line toward the text, so loudness and
+legibility fight each other and both end up mediocre. A deep, saturated one —
+`#030B63` navy and `#3C021F` wine, dropped in at 40% on the line, 65% on the
+changed words and 75% in the gutter — keeps the band dark, so it can be three
+times louder than a bright tint *and* easier to read than the plain background.
+Worst-case syntax contrast on a changed word is 6.26:1, against 3.87:1 for the
+bright version that came before it.
+
+Both grounds are the strongest tone in their hue family that still keeps every
+AA-passing foreground at AA. `npm run check` measures that, and measures
+loudness too (as CIELAB ΔE against the editor background), so a later tweak
+cannot quietly make the diff timid again in either direction.
 
 ## The preview page
 

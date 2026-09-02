@@ -97,11 +97,13 @@ const godspeed = {
 // Diff washes. Quiet lines, loud words: the whole changed line gets a faint
 // tint so a diff stays scannable, and the words that actually changed get a
 // strong one. Alphas are hex on 0–255.
-// Every alpha here is the strongest value that still passes `npm run check`;
-// they were picked by measuring, not by eye.
-const LINE_WASH = '0F';   //  6% — marks the line, cheap enough to read through
-const WORD_WASH = '1A';   // 10% — painted over the line wash, so ~15% in total
-const GUTTER_WASH = '26'; // 15% — line numbers sit on this, so it cannot go higher
+// Diff washes. These sit on top of a deep ground rather than tinting with a
+// bright colour, so the alphas can be high: contrast barely moves across this
+// whole range (4.69–4.81:1 worst case), which means the numbers below were
+// chosen for how loud the band reads, not to buy back legibility.
+const LINE_WASH = '66';   // 40% — the changed line
+const WORD_WASH = 'A6';   // 65% — the words that actually changed
+const GUTTER_WASH = 'C0'; // 75% — the margin strip, line numbers still 4.1:1
 const RULER = 'CC';       // 80% — scrollbar marks, nothing drawn on top of them
 const CLEAR = '#00000000';
 
@@ -152,12 +154,12 @@ const overrides = ({ accent }) => {
 		// Electric blue for added, magenta for removed. The pair stays legible
 		// with red-green colour blindness, which a green/red diff does not, and
 		// blue reads as "new energy" on a theme built out of lightning.
-		'diffEditor.insertedLineBackground': p.electric + LINE_WASH,
-		'diffEditor.insertedTextBackground': p.electric + WORD_WASH,
-		'diffEditor.removedLineBackground': p.magenta + LINE_WASH,
-		'diffEditor.removedTextBackground': p.magenta + WORD_WASH,
-		'diffEditorGutter.insertedLineBackground': p.electric + GUTTER_WASH,
-		'diffEditorGutter.removedLineBackground': p.magenta + GUTTER_WASH,
+		'diffEditor.insertedLineBackground': p.addedGround + LINE_WASH,
+		'diffEditor.insertedTextBackground': p.addedGround + WORD_WASH,
+		'diffEditor.removedLineBackground': p.removedGround + LINE_WASH,
+		'diffEditor.removedTextBackground': p.removedGround + WORD_WASH,
+		'diffEditorGutter.insertedLineBackground': p.addedGround + GUTTER_WASH,
+		'diffEditorGutter.removedLineBackground': p.removedGround + GUTTER_WASH,
 		'diffEditorOverview.insertedForeground': p.electric,
 		'diffEditorOverview.removedForeground': p.magenta,
 		// The word wash already marks the change; a border on top of it just

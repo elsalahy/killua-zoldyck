@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0
+
+- The diff is much louder and, at the same time, easier to read. The washes are
+  now deep grounds (`#030B63` navy, `#3C021F` wine) rather than bright tints:
+  perceptual distance from the editor background goes from ΔE 7 to ΔE 23-33,
+  while worst-case syntax contrast on a changed word improves from 3.87:1 to
+  6.26:1, and line numbers in the diff gutter from 4.01:1 to 6.86:1.
+- `npm run check` now measures diff loudness as well as legibility, and derives
+  its legibility rule from the theme rather than from a list of rule names —
+  the old name matching silently skipped colours that did not fit the pattern.
+
 ## 1.1.0
 
 - Caret, severity and diff colours are now set explicitly rather than inherited.

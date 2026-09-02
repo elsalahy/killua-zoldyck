@@ -40,6 +40,26 @@ function flatten(hex, over) {
   return [r * a + br * (1 - a), g * a + bg * (1 - a), b * a + bb * (1 - a)];
 }
 
+/** sRGB -> CIELAB (D65). */
+function lab(hex) {
+	const [r, g, b] = rgb(hex).map((c) => {
+		c /= 255;
+		return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+	});
+	const X = (0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047;
+	const Y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+	const Z = (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883;
+	const f = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+	const [fx, fy, fz] = [f(X), f(Y), f(Z)];
+	return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+}
+
+/** How different two colours look. Roughly: 2 is "only side by side", 10+ is obvious. */
+function deltaE(a, b) {
+	const [A, B] = [lab(a), lab(b)];
+	return Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]);
+}
+
 /** Flatten a translucent colour onto an opaque one, as an opaque hex. */
 function composite(hex, over) {
 	return (
@@ -120,39 +140,54 @@ function report(label, themePath, upstreamPath) {
   }
 
   // Syntax has to survive sitting on a diff wash, not just the bare editor
-  // background — that is where a too-strong wash actually bites. VS Code paints
-  // the line wash first and the changed-word wash over it, so they composite in
-  // that order here. The bar is upstream measured the same way, not an absolute:
-  // Shades of Purple's own diff wash is the thing to beat.
-  const worstOn = (theme, surface) => {
-    let w = null;
-    for (const tok of theme.tokenColors) {
-      const fg = tok.settings.foreground;
-      if (!fg || INVISIBLE_SCOPES.test(tok.name || '')) continue;
-      const c = contrast(fg, surface);
-      if (!w || c < w[1]) w = [tok.name || '(unnamed)', c, fg];
-    }
-    return w;
-  };
+  // background. VS Code paints the line wash first and the changed-word wash on
+  // top, so they composite in that order here.
+  //
+  // The rule is preservation, derived from the theme rather than from a list of
+  // rule names: every foreground that already clears AA on the plain background
+  // must still clear it on the wash, and the deliberately-recessive ones must
+  // not lose much. An earlier version of this check matched on rule names and
+  // silently skipped colours whose names did not fit the pattern.
+  const holds = [];
+  const recessive = [];
+  const allFg = new Set([t.colors['editor.foreground']]);
+  for (const tok of t.tokenColors) if (tok.settings.foreground) allFg.add(tok.settings.foreground);
+  for (const fg of allFg) {
+    const base = contrast(fg, bg);
+    (base >= AA ? holds : recessive).push([fg, base]);
+  }
 
-  const DIFF = [
+  // And the point of the wash is to be seen. Loudness is checked too, so a
+  // later tweak cannot quietly make the diff timid again.
+  const LOUD = { line: 8, word: 15 };
+
+  for (const [label, lineKey, wordKey] of [
     ['added', 'diffEditor.insertedLineBackground', 'diffEditor.insertedTextBackground'],
     ['removed', 'diffEditor.removedLineBackground', 'diffEditor.removedTextBackground'],
-  ];
-
-  for (const [label, lineKey, wordKey] of DIFF) {
+  ]) {
     const word = t.colors[wordKey];
     if (!word) continue;
-    const line = t.colors[lineKey];
-    const surface = composite(word, line ? composite(line, bg) : bg);
-    const mine = worstOn(t, surface);
-    const refWash = u.colors[wordKey];
-    const ref = refWash ? worstOn(u, composite(refWash, uBg)) : null;
-    const ok = !ref || mine[1] >= ref[1];
-    if (!ok) failures++;
+    const lineSurface = t.colors[lineKey] ? composite(t.colors[lineKey], bg) : bg;
+    const wordSurface = composite(word, lineSurface);
+
+    let worst = null;
+    for (const [fg] of holds) {
+      const c = contrast(fg, wordSurface);
+      if (!worst || c < worst[1]) worst = [fg, c];
+    }
+    let drop = 0;
+    for (const [fg, base] of recessive) drop = Math.max(drop, base - contrast(fg, wordSurface));
+
+    const lineLoud = deltaE(lineSurface, bg);
+    const wordLoud = deltaE(wordSurface, bg);
+    const legible = worst[1] >= AA && drop <= 0.35;
+    const loud = lineLoud >= LOUD.line && wordLoud >= LOUD.word;
+    if (!legible || !loud) failures++;
+
     console.log(
-      `  ${ok ? '\x1b[32m✓\x1b[0m' : '\x1b[31m✗\x1b[0m'} Diff ${label.padEnd(8)} on ${surface} — worst syntax ` +
-      `${mine[1].toFixed(2)}:1 ${mine[2]}` + (ref ? `   (SOP ${ref[1].toFixed(2)}:1)` : '')
+      `  ${legible && loud ? '\x1b[32m✓\x1b[0m' : '\x1b[31m✗\x1b[0m'} Diff ${label.padEnd(8)}` +
+      ` line ${lineSurface} ΔE ${lineLoud.toFixed(0).padStart(2)}  word ${wordSurface} ΔE ${wordLoud.toFixed(0).padStart(2)}` +
+      `  — ${holds.length} AA colours hold at ${worst[1].toFixed(2)}:1`
     );
   }
 
