@@ -1,0 +1,9 @@
+.vscode/**
+build/**
+upstream/**
+!upstream/LICENSE.shades-of-purple
+install.sh
+.gitignore
+*.vsix
+preview.html
+site/**

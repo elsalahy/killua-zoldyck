@@ -1,0 +1,160 @@
+# Killua
+
+A Hunter × Hunter theme for VS Code — [Shades of Purple][sop] re-tinted to
+Killua Zoldyck's palette.
+
+Shades of Purple is kept intact as the foundation: every one of its 257
+workbench colours and 143 syntax rules is carried across, so contrast,
+hierarchy and language coverage are unchanged. Only the hues move — the violet
+chrome swings to the Zoldyck indigo, the greys become his slate, and the
+accents are drawn from Killua himself.
+
+## Variants
+
+| Theme | Background | Signature accent |
+| --- | --- | --- |
+| **Killua** | `#2A2E63` | Narukami gold `#FFD93D` |
+| **Killua (Super Dark)** | `#141834` | Narukami gold `#FFD93D` |
+| **Killua Godspeed** | `#2A2E63` | Godspeed blue `#3FC4FF` |
+| **Killua Godspeed (Super Dark)** | `#141834` | Godspeed blue `#3FC4FF` |
+
+The two accents are the same theme cut two ways. **Narukami** keeps a warm
+electric gold on entities, storage, the cursor and badges — closest to Shades
+of Purple, and true to how his lightning is drawn in the anime. **Godspeed**
+moves that signature to electric blue for a fully cool palette.
+
+Switch with `Cmd+K Cmd+T`.
+
+## Install
+
+```sh
+./install.sh
+```
+
+That builds the themes, packages a `.vsix`, and installs it into every editor
+CLI it finds (`code`, `cursor`, `code-insiders`, `windsurf`, `codium`). Name
+them explicitly to narrow it down:
+
+```sh
+./install.sh code
+```
+
+To install by hand instead: **Extensions ▸ ⋯ ▸ Install from VSIX…** and pick
+the `.vsix` in this folder.
+
+For live editing, symlink the folder into your extensions directory and reload
+the window — theme file changes then apply on save:
+
+```sh
+ln -s "$PWD" ~/.vscode/extensions/killua-zoldyck
+```
+
+## The palette
+
+Five colours come straight from the Killua palette:
+
+| | Hex | Where it lands |
+| --- | --- | --- |
+| ★ | `#2E347F` | the indigo the whole chrome scale is derived from; the selected row |
+| ★ | `#754571` | the plum behind `orchid`, the keyword colour |
+| ★ | `#716D95` | the muted mid-tone behind inactive foregrounds |
+| ★ | `#E6E7FB` | punctuation, braces, plain variables |
+| ★ | `#FBFAFB` | editor foreground — his hair |
+
+Those five are all mid-lightness purples, so they can define the chrome but
+cannot carry syntax highlighting on their own. The accents are Killua instead
+of his palette swatch: his Narukami lightning (`#FFD93D`), his Godspeed aura
+(`#7FE7FF`), and his turtleneck brightened into `orchid` (`#D782D9`).
+
+The main syntax moves:
+
+| Role | Shades of Purple | Killua |
+| --- | --- | --- |
+| Entities, storage, headings | `#FAD000` | `#FFD93D` — Narukami |
+| Keywords, support functions | `#FF9D00` | `#D782D9` — orchid |
+| Variables, parameters, JSX tags | `#9EFFFF` | `#7FE7FF` — Godspeed |
+| Comments | `#B362FF` | `#9C86F5` — iris |
+| Strings | `#A5FF90` | `#9BEFA8` — jade |
+| Constants | `#FF628C` | `#FF7A9C` — rose |
+| Editor background | `#2D2B55` | `#2A2E63` |
+
+### Departures from upstream
+
+Three, everything else is a straight recolour:
+
+- `list.activeSelectionBackground` is the Zoldyck indigo. Upstream reuses the
+  editor background here, which reads as barely-selected.
+- `list.inactiveSelectionBackground` follows it at 50%.
+- `editorLineNumber.activeForeground` is the signature accent. Upstream leaves
+  it unset, so the cursor's line number is as muted as every other.
+
+## The preview page
+
+```sh
+npm run preview
+```
+
+Writes two copies of the same page, both generated from the built themes so
+neither can drift from what VS Code renders:
+
+- `site/` — a complete, self-contained page. Open `site/index.html` straight
+  off disk, or drop the folder on any static host as-is.
+- `preview.html` — the same page without a document shell, for publishing as a
+  Claude Artifact (the publisher supplies its own `<head>` and `<body>`).
+
+### Hosting it
+
+`site/` is two files and needs no build step:
+
+| Host | What to do |
+| --- | --- |
+| Netlify, Vercel, Cloudflare Pages | Drag the `site` folder onto their drop zone |
+| GitHub Pages | Push the repo, then set Pages to deploy from `/site` |
+| Anywhere else | Copy `site/index.html` and `site/icon.png` to the web root |
+
+The only thing the page fetches is the Google Fonts stylesheet, and every face
+declares a real fallback stack, so it still reads correctly offline or behind a
+firewall. If you put it on a domain, add an `og:image` pointing at the full URL
+of `icon.png` — social previews need an absolute URL, so the generator leaves
+it out.
+
+## Making it yours
+
+```
+build/palette.js   named colours — the only file to touch for a re-tint
+build/map.js       every Shades of Purple colour → its Killua counterpart
+build/build.js     applies the map to upstream/, writes themes/
+build/check.js     WCAG contrast report, compared against upstream
+build/icon.js      draws images/icon.png from the palette
+build/preview.js   builds the preview page — site/ and preview.html
+upstream/          vendored Shades of Purple 7.3.6, MIT
+themes/            generated — do not edit by hand
+site/              generated — the hostable preview page
+```
+
+Change a colour in `build/palette.js`, then:
+
+```sh
+npm run build && npm run check
+```
+
+`check` scores every syntax rule against the editor background and prints the
+Shades of Purple ratio next to it, so a change that hurts readability shows up
+as a regression rather than a surprise a week later.
+
+The re-tint runs over the raw JSONC text rather than a parsed object, so
+upstream's per-key documentation comments survive into `themes/` — the
+generated files stay readable if you'd rather tweak them directly. Regenerating
+overwrites them, so put anything permanent in `palette.js` or `map.js`.
+
+Publishing to the marketplace is not set up: `publisher` in `package.json` is a
+placeholder, and `private` is `true`. Both need changing first, along with the
+copyright holder in `LICENSE`.
+
+## Credit
+
+[Shades of Purple][sop] by Ahmad Awais, MIT licensed — this theme is a re-tint
+of it and would not exist without it. The original licence is kept at
+`upstream/LICENSE.shades-of-purple`.
+
+[sop]: https://github.com/ahmadawais/shades-of-purple-vscode

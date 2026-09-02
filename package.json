@@ -1,0 +1,59 @@
+{
+	"name": "killua-zoldyck",
+	"displayName": "Killua",
+	"description": "A Hunter × Hunter theme for VS Code — Shades of Purple re-tinted to Killua Zoldyck's palette. Four variants: Narukami gold or Godspeed blue, each in normal and super dark.",
+	"version": "1.0.0",
+	"publisher": "elsalahy",
+	"license": "MIT",
+	"icon": "images/icon.png",
+	"private": true,
+	"engines": {
+		"vscode": "^1.60.0"
+	},
+	"categories": [
+		"Themes"
+	],
+	"keywords": [
+		"killua",
+		"hunter x hunter",
+		"purple",
+		"dark theme",
+		"shades of purple"
+	],
+	"galleryBanner": {
+		"color": "#1A1E47",
+		"theme": "dark"
+	},
+	"contributes": {
+		"themes": [
+			{
+				"label": "Killua",
+				"uiTheme": "vs-dark",
+				"path": "./themes/killua-color-theme.json"
+			},
+			{
+				"label": "Killua (Super Dark)",
+				"uiTheme": "vs-dark",
+				"path": "./themes/killua-super-dark-color-theme.json"
+			},
+			{
+				"label": "Killua Godspeed",
+				"uiTheme": "vs-dark",
+				"path": "./themes/killua-godspeed-color-theme.json"
+			},
+			{
+				"label": "Killua Godspeed (Super Dark)",
+				"uiTheme": "vs-dark",
+				"path": "./themes/killua-godspeed-super-dark-color-theme.json"
+			}
+		]
+	},
+	"scripts": {
+		"build": "node build/build.js",
+		"icon": "node build/icon.js",
+		"check": "node build/check.js",
+		"preview": "node build/preview.js",
+		"package": "npm run build && npx --yes @vscode/vsce package --no-dependencies --allow-missing-repository --skip-license",
+		"install-local": "./install.sh"
+	}
+}

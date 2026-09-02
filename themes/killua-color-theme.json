@@ -1,0 +1,1538 @@
+{
+	// Killua — a Hunter × Hunter theme for VS Code.
+	//
+	// GENERATED FILE — edit build/palette.js or build/map.js and run `npm run build`.
+	// Derived from Shades of Purple by Ahmad Awais (MIT), re-tinted to Killua
+	// Zoldyck's palette. See upstream/LICENSE.shades-of-purple.
+	// Theme Color reference.
+	// https://code.visualstudio.com/docs/getstarted/theme-color-reference
+	"$schema": "vscode://schemas/color-theme",
+	"name": "Killua",
+	"type": "dark",
+	"colors": {
+		"editorLineNumber.activeForeground": "#FFD93D",
+		// Activity Bar.
+		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_activity-bar
+		"activityBar.background": "#24285A",
+		"activityBar.border": "#1E224F",
+		"activityBar.dropBackground": "#1E2250",
+		"activityBar.foreground": "#FBFAFB",
+		"activityBar.inactiveForeground": "#A9A3D6",
+		"activityBarBadge.background": "#FFD93D",
+		"activityBarBadge.foreground": "#1A1E47",
+		"activityBar.activeBorder": "#5A63E062",
+		"activityBar.activeBackground": "#1E224F",
+
+		// Debug Icons.
+		"debugIcon.startForeground": "#FFD93D",
+		"debugIcon.continueForeground": "#FFD93D",
+		"debugIcon.disconnectForeground": "#FFD93D",
+		"debugIcon.pauseForeground": "#FFD93D",
+		"debugIcon.restartForeground": "#4FD98A",
+		"debugIcon.stepBackForeground": "#FFD93D",
+		"debugIcon.stepIntoForeground": "#FFD93D",
+		"debugIcon.stepOutForeground": "#FFD93D",
+		"debugIcon.stepOverForeground": "#FFD93D",
+		"debugIcon.stopForeground": "#F0473FF5",
+
+		// Sidebar.
+		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_side-bar
+		"sideBar.background": "#1E224F",
+		"sideBar.border": "#212555",
+		"sideBar.foreground": "#A9A3D6",
+		"sideBarSectionHeader.background": "#1A1E47",
+		"sideBarSectionHeader.foreground": "#A9A3D6",
+		"sideBarTitle.foreground": "#A9A3D6",
+		"sideBarSectionHeader.border": "#1A1E47",
+
+		// Badge.
+		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_badge
+		"badge.background": "#FFD93D",
+		"badge.foreground": "#1A1E47",
+
+		// Button.
+		// https: //code.visualstudio.com/docs/getstarted/theme-color-reference#_button-control
+		"button.background": "#FFD93DDD",
+		"button.foreground": "#1E224F",
+		"button.hoverBackground": "#FFD93D",
+		"button.secondaryBackground": "#A9A3D6CC",
+		"button.secondaryForeground": "#1E224F",
+		"button.secondaryHoverBackground": "#A9A3D6",
+		"checkbox.background": "#1E224F",
+		"checkbox.foreground": "#FFD93D",
+
+		// Contrast.
+		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_contrast-colors
+		"contrastActiveBorder": "#FBFAFB00",
+		"contrastBorder": "#FBFAFB00",
+
+		// Base Colors.
+		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_base-colors
+		// Foreground color for description text providing additional information, for example for a label.
+		"descriptionForeground": "#A9A3D6", // @TODO AAA
+		"selection.background": "#9C86F5",
+
+		// Dropdown.
+		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_dropdown-control
+		"dropdown.background": "#1A1E47",
+		"dropdown.border": "#1A1E47",
+		"dropdown.foreground": "#FBFAFB",
+
+		// ——— Editor ———
+		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_editor-colors
+		"editor.background": "#2A2E63", // Editor background color.
+		"editor.foreground": "#FBFAFB", // Editor default foreground color.
+		"editorLineNumber.foreground": "#A9A3D6", // Color of editor line numbers.
+		"editorCursor.foreground": "#FFD93D", //  Color of the editor cursor.
+
+		//  The selection color battle starts here.
+		"editor.selectionBackground": "#9C86F588", // Color of the editor selection.
+		"editor.inactiveSelectionBackground": "#7B79A8C0", // Color of the selection in an inactive editor. The color must not be opaque to not hide underlying decorations.
+		"editor.selectionHighlightBackground": "#5B52B846", // Color for regions with the same content as the selection. The color must not be opaque to not hide underlying decorations.
+		"editor.linkedEditingBackground": "#5B52B8AA", // HTML Matching Elements.
+		"editor.wordHighlightBackground": "#FBFAFB0D", // Same words other places.
+		"editor.wordHighlightStrongBackground": "#FBFAFB0D", // Cursor inside current variable.
+		"editor.findMatchBackground": "#FF9E4DAB", // #FF7200 Color of the current search match.
+		"editor.findMatchHighlightBackground": "#FFD93D36", // #FF7200A0 #FFFF0336 #FF730056 Color of the other search matches.The color must not be opaque to not hide underlying decorations.
+		"editor.findRangeHighlightBackground": "#FFD93D36", // #FF730056 No idea. Color the range limiting the search (Enable 'Find in Selection' in the find widget). The color must not be opaque to not hide underlying decorations.
+		"editor.hoverHighlightBackground": "#1A1E4780", // Changed for co-pilot suggestions. Highlight below the word for which a hover is shown. The color must not be opaque to not hide underlying decorations
+		// "editor.hoverHighlightBackground": "#FF9E4D56", // Highlight below the word for which a hover is shown. The color must not be opaque to not hide underlying decorations
+		"editor.lineHighlightBackground": "#1B1F4A", // Current line of code. Background color for the highlight of line at the cursor position.
+		"editor.lineHighlightBorder": "#1B1F4A",
+		"editor.rangeHighlightBackground": "#1B1F4A",
+		"editorLink.activeForeground": "#A9A3D6",
+		"editorIndentGuide.background": "#A9A3D60F",
+		"editorIndentGuide.activeBackground": "#A9A3D642",
+		"editorRuler.foreground": "#A9A3D61C", // Editor Ruler.
+		"editorOverviewRuler.border": "#A9A3D61C",
+		"editorCodeLens.foreground": "#A9A3D6",
+		"editorBracketMatch.background": "#9C86F546",
+		"editorBracketMatch.border": "#9C86F546",
+
+		// Overview ruler is located beneath the scroll bar on the right edge of the editor and gives an overview of the decorations in the editor.
+		"editorOverviewRuler.commonContentForeground": "#FFD93D55",
+		"editorOverviewRuler.currentContentForeground": "#F0473F55",
+		"editorOverviewRuler.incomingContentForeground": "#4FD98A55",
+
+		// Errors and warnings:
+		// "editorError.border": "#F0473FF5",
+		"editorError.foreground": "#F0473FF5",
+		"editorWarning.border": "#FBFAFB00",
+		"editorWarning.foreground": "#FFD93D",
+
+		// Gutter: The gutter contains the glyph margins and the line numbers:
+		"editorGutter.background": "#24285A",
+		"editorGutter.addedBackground": "#3FA878",
+		"editorGutter.deletedBackground": "#F0473FF5",
+		"editorGutter.modifiedBackground": "#9C86F546",
+
+		// Diff Editor.
+		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_diff-editor-colors
+		"diffEditor.insertedTextBackground": "#4FD98A20",
+		"diffEditor.removedTextBackground": "#F0473F20",
+
+		// Editor Groups & Tabs.
+		// "editorGroup.background": "#F0473FF5", // Deprecated in v1.25
+		"editorGroup.border": "#1E224F",
+		"editorGroup.dropBackground": "#1E224FD0",
+
+		// The editorGroupHeader.
+		"editorGroupHeader.noTabsBackground": "#2A2E63",
+		"editorGroupHeader.tabsBackground": "#2A2E63",
+		"editorGroupHeader.tabsBorder": "#1B1F4A",
+
+		// The tabs
+		"tab.activeBackground": "#1E224F",
+		"tab.activeForeground": "#FBFAFB",
+		"tab.border": "#1A1E47",
+		"tab.activeBorder": "#FFD93D",
+		"tab.inactiveBackground": "#2A2E63",
+		"tab.inactiveForeground": "#A9A3D6",
+		"tab.unfocusedActiveForeground": "#A9A3D6",
+		"tab.unfocusedInactiveForeground": "#A9A3D6",
+		"tab.activeModifiedBorder": "#A9A3D6",
+		"tab.inactiveModifiedBorder": "#A9A3D666",
+		"tab.unfocusedActiveModifiedBorder": "#A9A3D666",
+		"tab.unfocusedInactiveModifiedBorder": "#A9A3D666",
+
+		// The Editor widget is shown in front of the editor content. Examples are the Find/Replace dialog, the suggestion widget, and the editor hover.
+		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_editor-widget-colors
+		"editorWidget.background": "#1E224F",
+		"editorWidget.border": "#1B1F4A",
+		"editorHoverWidget.background": "#141838",
+		"editorHoverWidget.border": "#141838",
+		"editorSuggestWidget.background": "#1B1F4A",
+		"editorSuggestWidget.border": "#1B1F4A",
+		"editorSuggestWidget.foreground": "#A9A3D6",
+		"editorSuggestWidget.highlightForeground": "#FFD93D",
+		"editorSuggestWidget.selectedBackground": "#2A2E63",
+
+		// Debug.
+		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_debug
+		"debugToolBar.background": "#1A1E47",
+		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_editor-widget-colors
+		"debugExceptionWidget.background": "#1A1E47",
+		"debugExceptionWidget.border": "#A9A3D6",
+
+		// The editor marker view shows when navigating to errors and warnings in the editor (Go to Next Error or Warning command).
+		"editorMarkerNavigation.background": "#3E4A6B33",
+		"editorMarkerNavigationError.background": "#F0473FF5",
+		"editorMarkerNavigationWarning.background": "#FFD93D",
+
+		// To see the editor white spaces, enable Toggle Render Whitespace.
+		"editorWhitespace.foreground": "#FBFAFB1A",
+		"errorForeground": "#F0473FF5",
+
+		// Extensions.
+		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_extensions
+		"extensionButton.prominentBackground": "#454CB8",
+		"extensionButton.prominentForeground": "#FBFAFB",
+		"extensionButton.prominentHoverBackground": "#D782D9",
+		"focusBorder": "#1A1E47",
+		"foreground": "#A9A3D6",
+
+		// Input Control.
+		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_input-control
+		"input.background": "#2A2E63",
+		"input.border": "#1A1E47",
+		"input.foreground": "#FFD93D",
+		"input.placeholderForeground": "#A9A3D6",
+		"inputOption.activeBorder": "#1A1E47",
+		"inputValidation.errorBackground": "#2A2E63",
+		"inputValidation.errorBorder": "#FFD93D",
+		"inputValidation.infoBackground": "#2A2E63",
+		"inputValidation.infoBorder": "#2A2E63",
+		"inputValidation.warningBackground": "#2A2E63",
+		"inputValidation.warningBorder": "#FFD93D",
+		"inputOption.activeBackground": "#454CB8",
+
+		// Lists and Trees.
+		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_lists-and-trees
+		"list.dropBackground": "#2A2E63",
+		"list.activeSelectionBackground": "#2E347F",
+		"list.activeSelectionForeground": "#FBFAFB",
+		"list.focusBackground": "#2A2E63",
+		"list.focusForeground": "#FBFAFB",
+		"list.highlightForeground": "#FFD93D",
+		"list.hoverBackground": "#2A2E63",
+		"list.hoverForeground": "#CFCAEC",
+		"list.inactiveSelectionBackground": "#2E347F80",
+		"list.inactiveSelectionForeground": "#A9A3D6",
+
+		// Merge Conflicts.
+		"merge.currentHeaderBackground": "#4FD98A50",
+		"merge.currentContentBackground": "#4FD98A50",
+		"merge.incomingHeaderBackground": "#A9A3D650",
+		"merge.incomingContentBackground": "#A9A3D650",
+		// "merge.commonContentBackground": "#A9A3D681",
+		// "merge.commonHeaderBackground": "#A9A3D681",
+		// "merge.incomingContentBackground": "#FF9E4D86",
+		// "merge.incomingHeaderBackground": "#FF9E4D86",
+
+		// Notification Colors.
+		"notificationCenter.border": "#1A1E47", // Notification Center border color.
+		"notificationCenterHeader.foreground": "#FBFAFB", // Notification Center header foreground color.
+		"notificationCenterHeader.background": "#5A63E0", // Notification Center header background color.
+		"notificationToast.border": "#1A1E47", // Notification toast border color.
+		"notifications.foreground": "#CFCAEC", // Notification foreground color.
+		"notifications.background": "#1A1E47", // Notification background color.
+		"notifications.border": "#2A2E63", // Notification border color separating from other notifications in the Notification Center.
+		"notificationLink.foreground": "#FBFAFB", // Notification links foreground color.
+
+		// Panel.
+		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_panel-colors
+		"panel.background": "#1A1E47",
+		"panel.border": "#FFD93D",
+		"panelTitle.activeBorder": "#FFD93D",
+		"panelTitle.activeForeground": "#FFD93D",
+		"panelTitle.inactiveForeground": "#A9A3D6",
+
+		// Peek View Colors.
+		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_peek-view-colors
+		"peekView.border": "#FFD93D",
+		"peekViewEditor.background": "#1A1E47",
+		"peekViewEditor.matchHighlightBackground": "#181F4200",
+		"peekViewEditorGutter.background": "#16193C",
+		"peekViewResult.background": "#1A1E47",
+		"peekViewResult.fileForeground": "#A9A3D6",
+		"peekViewResult.lineForeground": "#FBFAFB",
+		"peekViewResult.matchHighlightBackground": "#2A2E63",
+		"peekViewResult.selectionBackground": "#2A2E63",
+		"peekViewResult.selectionForeground": "#FBFAFB",
+		"peekViewTitle.background": "#1B1F4A",
+		"peekViewTitleDescription.foreground": "#A9A3D6",
+		"peekViewTitleLabel.foreground": "#FFD93D",
+
+		// Quick Picker.
+		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_quick-picker
+		"pickerGroup.border": "#1A1E47",
+		"pickerGroup.foreground": "#A9A3D6",
+
+		// Progress Bar.
+		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_progress-bar
+		"progressBar.background": "#FFD93D",
+
+		// Scroll Bar Control.
+		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_scroll-bar-control
+		"scrollbar.shadow": "#A9A3D681",
+		"scrollbarSlider.background": "#A9A3D681",
+		"scrollbarSlider.hoverBackground": "#3A41A0",
+		"scrollbarSlider.activeBackground": "#FFD93D",
+
+		// Status Bar Colors.
+		// The Status Bar is shown in the bottom of the workbench.
+		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_status-bar-colors
+		"statusBar.border": "#1A1E47",
+		"statusBar.background": "#1A1E47",
+		"statusBar.foreground": "#A9A3D6",
+		"statusBar.debuggingBackground": "#FFD93D",
+		"statusBar.debuggingForeground": "#1A1E47",
+		"statusBar.noFolderBackground": "#1A1E47",
+		"statusBar.noFolderForeground": "#A9A3D6",
+		"statusBarItem.activeBackground": "#3A41A0",
+		"statusBarItem.hoverBackground": "#3A41A0",
+		"statusBarItem.prominentBackground": "#1A1E47",
+		"statusBarItem.prominentHoverBackground": "#2A2E63",
+
+		// Integrated Terminal Colors.
+		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_integrated-terminal-colors
+		"terminal.background": "#1A1E47",
+		"terminal.foreground": "#FBFAFB",
+		"terminal.ansiBlack": "#000000",
+		"terminal.ansiRed": "#F0473FF5",
+		"terminal.ansiGreen": "#4FD98A",
+		"terminal.ansiYellow": "#FFD93D",
+		"terminal.ansiBlue": "#5A63E0",
+		"terminal.ansiMagenta": "#FF4D85",
+		"terminal.ansiCyan": "#7FE7FF",
+		"terminal.ansiWhite": "#FBFAFB",
+		"terminal.ansiBrightBlack": "#5A5878",
+		"terminal.ansiBrightRed": "#F0473FF5",
+		"terminal.ansiBrightGreen": "#4FD98A",
+		"terminal.ansiBrightYellow": "#FFD93D",
+		"terminal.ansiBrightBlue": "#5A63E0",
+		"terminal.ansiBrightMagenta": "#B79CFF",
+		"terminal.ansiBrightCyan": "#7FE7FF",
+		"terminal.ansiBrightWhite": "#FBFAFB",
+		"terminalCursor.background": "#FFD93D",
+		"terminalCursor.foreground": "#FFD93D",
+
+		// Git VS Code theme Colors used for file labels and the SCM viewlet.
+		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_git-colors
+		"gitDecoration.modifiedResourceForeground": "#FFD93D", // Color for modified git resources.
+		"gitDecoration.deletedResourceForeground": "#F0473FF5", // Color for deleted git resources.
+		"gitDecoration.untrackedResourceForeground": "#4FD98A", // Color for untracked git resources.
+		"gitDecoration.ignoredResourceForeground": "#A9A3D681", // Color for ignored git resources.
+		"gitDecoration.conflictingResourceForeground": "#FF9E4D", // Color for conflicting git resources.
+
+		// Text Colors — Colors inside a text document, such as the welcome page.
+		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_text-colors
+		"textBlockQuote.background": "#1A1E47",
+		"textBlockQuote.border": "#5A63E0",
+		"textCodeBlock.background": "#1A1E47",
+		"textLink.activeForeground": "#9C86F5",
+		"textLink.foreground": "#9C86F5",
+		"textPreformat.foreground": "#FFD93D",
+		"textSeparator.foreground": "#1A1E47",
+
+		// Title bar.
+		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_title-bar-colors
+		"titleBar.activeBackground": "#1A1E47",
+		"titleBar.activeForeground": "#FBFAFB",
+		"titleBar.inactiveBackground": "#1A1E47",
+		"titleBar.inactiveForeground": "#A9A3D6",
+		"walkThrough.embeddedEditorBackground": "#1A1E47",
+		"welcomePage.buttonBackground": "#1A1E47",
+		"welcomePage.buttonHoverBackground": "#22265A",
+		"widget.shadow": "#00000026",
+
+		// Breadcrumbs.
+		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_breadcrumbs
+		"breadcrumb.foreground": "#A9A3D6",
+		"breadcrumb.focusForeground": "#FFD93D", // Color of focused breadcrumb items.
+		"breadcrumb.activeSelectionForeground": "#FBFAFB", // Color of selected breadcrumb items.
+		"breadcrumbPicker.background": "#1A1E47", // Background color of breadcrumb item picker.
+
+		// New Settings Editor.
+		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_settings-editor-colors
+		"settings.headerForeground": "#FBFAFB",
+		"settings.dropdownBackground": "#1A1E47",
+		"settings.checkboxBackground": "#1A1E47",
+		"settings.textInputBackground": "#1A1E47",
+		"settings.numberInputBackground": "#1A1E47",
+		"settings.dropdownForeground": "#E6E7FB",
+		"settings.checkboxForeground": "#E6E7FB",
+		"settings.textInputForeground": "#E6E7FB",
+		"settings.numberInputForeground": "#E6E7FB",
+		"settings.dropdownBorder": "#1A1E47",
+		"settings.checkboxBorder": "#1A1E47",
+		"settings.textInputBorder": "#1A1E47",
+		"settings.numberInputBorder": "#1A1E47",
+		"settings.dropdownListBorder": "#2A2E63",
+		"settings.modifiedItemIndicator": "#FFD93D",
+
+		// Customizable menu.
+		"menu.separatorBackground": "#A9A3D6",
+
+		// Tab stops.
+		"editor.snippetTabstopHighlightBackground": "#5A63E062",
+		"editor.snippetTabstopHighlightBorder": "#5A63E062",
+		"editor.snippetFinalTabstopHighlightBackground": "#5A63E062",
+		"editor.snippetFinalTabstopHighlightBorder": "#5A63E062",
+
+		// Tree List Filter Colors.
+		"listFilterWidget.background": "#2A2E63",
+		"listFilterWidget.outline": "#2A2E63",
+		"listFilterWidget.noMatchesOutline": "#F0473FF5",
+
+		// Border color of active sashes.
+		"sash.hoverBorder": "#FFD93D"
+
+		// TODO: Colors to be added.
+		// "inputValidation.infoForeground": "#FFD93D", // Input validation foreground color for information severity.
+		// "inputValidation.warningForeground": "#00000000", // Input validation foreground color for warning severity.
+		// "inputValidation.errorForeground": "#F0473FF5", // Input validation foreground color for error severity.
+	},
+	// Token Colors are heavily inspired by several themes
+	// Including but not limited to Material Palenight, Cobalt
+	// theme's syntax and several custom setup via Dev scope ext.
+	"tokenColors": [
+		{
+			"name": "[COMMENTS] — The main comments color",
+			"scope": ["comment", "punctuation.definition.comment"],
+			"settings": {
+				"foreground": "#9C86F5"
+			}
+		},
+		{
+			"name": "[Entity] — The main Entity color",
+			"scope": "entity",
+			"settings": {
+				"foreground": "#FFD93D"
+			}
+		},
+		{
+			"name": "[Constant] — The main constants color",
+			"scope": "constant",
+			"settings": {
+				"foreground": "#FF7A9C"
+			}
+		},
+		{
+			"name": "[Keyword] — The main color for Keyword",
+			"scope": ["keyword, storage.type.class.js"],
+			"settings": {
+				"foreground": "#D782D9"
+			}
+		},
+		{
+			"name": "[Meta] — The main color for Meta",
+			"scope": "meta",
+			"settings": {
+				"foreground": "#7FE7FF"
+			}
+		},
+		{
+			"name": "[invalid] — The main color for invalid",
+			"scope": "invalid",
+			"settings": {
+				"foreground": "#F0473FF5"
+			}
+		},
+		{
+			"name": "[Meta Brace] — The main color for Meta Brace",
+			"scope": [
+				"meta.brace",
+				"punctuation.definition.parameters.begin.js",
+				"punctuation.definition.parameters.end.js"
+			],
+			"settings": {
+				"foreground": "#E6E7FB"
+			}
+		},
+		{
+			"name": "[Punctuation] — The main color for Punctuation",
+			"scope": "punctuation",
+			"settings": {
+				"foreground": "#E6E7FB"
+			}
+		},
+		{
+			"name": "[Punctuation] — Color for Punctuation Parameters",
+			"scope": "punctuation.definition.parameters",
+			"settings": {
+				"foreground": "#FFF0A8"
+			}
+		},
+		{
+			"name": "[Punctuation] — Color for Punctuation Template Expression",
+			"scope": "punctuation.definition.template-expression",
+			"settings": {
+				"foreground": "#FFF0A8"
+			}
+		},
+		{
+			"name": "[Storage] — The main color for Storage",
+			"scope": "storage",
+			"settings": {
+				"foreground": "#FFD93D"
+			}
+		},
+		{
+			"name": "[Storage] — The color for Storage Type Arrow Function",
+			"scope": "storage.type.function.arrow",
+			"settings": {
+				"foreground": "#FFD93D"
+			}
+		},
+		{
+			"name": "[String]",
+			"scope": ["string", "punctuation.definition.string"],
+			"settings": {
+				"foreground": "#9BEFA8"
+			}
+		},
+		{
+			"name": "[String] Template Color",
+			"scope": ["string.template", "punctuation.definition.string.template"],
+			"settings": {
+				"foreground": "#4FD98A"
+			}
+		},
+		{
+			"name": "[Support]",
+			"scope": "support",
+			"settings": {
+				"foreground": "#6FE3C0"
+			}
+		},
+		{
+			"name": "[Support] Function Colors",
+			"scope": "support.function",
+			"settings": {
+				"foreground": "#D782D9"
+			}
+		},
+		{
+			"name": "[Support] Variable Property DOM Colors",
+			"scope": "support.variable.property.dom",
+			"settings": {
+				"foreground": "#7FE7FF"
+			}
+		},
+		{
+			"name": "[Variable]",
+			"scope": "variable",
+			"settings": {
+				"foreground": "#E6E7FB"
+			}
+		},
+		{
+			"name": "[INI] - Color for Entity",
+			"scope": ["source.ini entity", "meta.embedded.block.ini", "source.ini"],
+			"settings": {
+				"foreground": "#E6E7FB"
+			}
+		},
+		{
+			"name": "[INI] - Color for Keyword",
+			"scope": ["source.ini keyword", "keyword.other.definition.ini"],
+			"settings": {
+				"foreground": "#FFD93D"
+			}
+		},
+		{
+			"name": "[INI] - Color for Punctuation Definition",
+			"scope": ["source.ini punctuation.definition"],
+			"settings": {
+				"foreground": "#FFF0A8"
+			}
+		},
+		{
+			"name": "[INI] - Color for Punctuation Separator",
+			"scope": ["source.ini punctuation.separator", "punctuation.separator.key-value.ini"],
+			"settings": {
+				"foreground": "#D782D9"
+			}
+		},
+		{
+			"name": "[CSS] - Color for Entity",
+			"scope": ["source.css entity", "source.stylus entity"],
+			"settings": {
+				"foreground": "#4FD98A"
+			}
+		},
+		{
+			"name": "[CSS] - Color for Class Selector",
+			"scope": "entity.other.attribute-name.class.css",
+			"settings": {
+				"foreground": "#7FE7FF"
+			}
+		},
+		{
+			"name": "[CSS] - Color for ID Selector",
+			"scope": ["entity.other.attribute-name.id.css", "entity.other.attribute-name.pseudo-class.css"],
+			"settings": {
+				"foreground": "#FFC46B"
+			}
+		},
+		{
+			"name": "[CSS] - Color for Element Selector",
+			"scope": "entity.name.tag",
+			"settings": {
+				"foreground": "#7FE7FF"
+			}
+		},
+		{
+			"name": "[CSS] - Color for Support",
+			"scope": ["source.css support", "entity.name.tag.css", "source.stylus support"],
+			"settings": {
+				"foreground": "#9BEFA8"
+			}
+		},
+		{
+			"name": "[CSS] - Color for Constant",
+			"scope": [
+				"source.css constant",
+				"source.css support.constant",
+				"source.stylus constant",
+				"source.stylus support.constant"
+			],
+			"settings": {
+				"foreground": "#FFF0A8"
+			}
+		},
+		{
+			"name": "[CSS] - Color for String",
+			"scope": [
+				"source.css string",
+				"source.css punctuation.definition.string",
+				"source.stylus string",
+				"source.stylus punctuation.definition.string"
+			],
+			"settings": {
+				"foreground": "#FFF0A8"
+			}
+		},
+		{
+			"name": "[CSS] - Color for Variable",
+			"scope": ["source.css variable", "source.stylus variable"],
+			"settings": {
+				"foreground": "#7FE7FF"
+			}
+		},
+		{
+			"name": "[HTML] - Color for Entity Name",
+			"scope": [
+				"text.html.basic entity.name",
+				"punctuation.definition.tag.html",
+				"entity.name.tag.inline.any.html",
+				"meta.tag.other.html",
+				"meta.tag.inline.any.html",
+				"punctuation.definition.tag.begin.html",
+				"punctuation.definition.tag.end.html",
+				"entity.name.tag",
+				"meta.tag.other.html",
+				"meta.tag.other.js",
+				"meta.tag.other.tsx",
+				"entity.name.tag.tsx",
+				"entity.name.tag.js",
+				"entity.name.tag",
+				"meta.tag.js",
+				"meta.tag.tsx",
+				"meta.tag.html"
+			],
+			"settings": {
+				"foreground": "#7FE7FF"
+			}
+		},
+		{
+			"name": "[HTML] - Color for ID value",
+			"scope": "meta.toc-list.id.html",
+			"settings": {
+				"foreground": "#9BEFA8"
+			}
+		},
+		{
+			"name": "[HTML] - Color for Entity Other",
+			"scope": "text.html.basic entity.other",
+			"settings": {
+				"foreground": "#FFD93D"
+			}
+		},
+		{
+			"name": "[HTML] - Color for Script Tag",
+			"scope": "meta.tag.metadata.script.html entity.name.tag.html",
+			"settings": {
+				"foreground": "#FFD93D"
+			}
+		},
+		{
+			"name": "[HTML] - Quotes. Different color to handle expanded selection",
+			"scope": "punctuation.definition.string.begin, punctuation.definition.string.end",
+			"settings": {
+				"foreground": "#8FE99A"
+			}
+		},
+		{
+			"name": "[HTML/PUG] Equals Sign",
+			"scope": ["meta.tag.inline.any.html", "meta.tag.other"],
+			"settings": {
+				"foreground": "#D782D9"
+			}
+		},
+		{
+			"name": "[JSON] - Color for Support",
+			"scope": "source.json support",
+			"settings": {
+				"foreground": "#FFD93D"
+			}
+		},
+		{
+			"name": "[JSON] - Color for String",
+			"scope": ["source.json string", "source.json punctuation.definition.string"],
+			"settings": {
+				"foreground": "#8FE99A"
+			}
+		},
+		{
+			"name": "[JAVASCRIPT] - Color for Storage Type Function",
+			"scope": "source.js storage.type.function",
+			"settings": {
+				"foreground": "#B79CFF"
+			}
+		},
+		{
+			"name": "[JAVASCRIPT] - Color for Variable Language",
+			"scope": "variable.language, entity.name.type.class.js",
+			"settings": {
+				"foreground": "#B79CFF"
+			}
+		},
+		{
+			"name": "[JAVASCRIPT] - Color for Inherited Component",
+			"scope": ["entity.other.inherited-class"],
+			"settings": {
+				"foreground": "#FFF0A8"
+			}
+		},
+		{
+			"name": "[JAVASCRIPT] - Color for React Extends keyword",
+			"scope": ["storage.type.extends.js", "storage.type.class.jsdoc"],
+			"settings": {
+				"foreground": "#D782D9"
+			}
+		},
+		{
+			"name": "[JAVASCRIPT] — Docs Keywords",
+			"scope": "punctuation.definition.block.tag.jsdoc",
+			"settings": {
+				"foreground": "#D782D9"
+			}
+		},
+		{
+			"name": "[JAVASCRIPT] — Doc Var Types",
+			"scope": ["variable.other.jsdoc", "entity.name.type.instance.jsdoc"],
+			"settings": {
+				"foreground": "#7FE7FF"
+			}
+		},
+		{
+			"name": "[JAVASCRIPT] — Var Types",
+			"scope": ["variable.other.constant"],
+			"settings": {
+				"foreground": "#7FE7FF"
+			}
+		},
+		{
+			"name": "[JAVASCRIPT REACT] — JSX HTML",
+			"scope": ["punctuation.definition.tag.begin.js", "punctuation.definition.tag.end.js"],
+			"settings": {
+				"foreground": "#7FE7FF"
+			}
+		},
+		{
+			"name": "[JAVASCRIPT REACT] — JSX HTML Children Text",
+			"scope": "meta.jsx.children.js",
+			"settings": {
+				"foreground": "#FBFAFB"
+			}
+		},
+		{
+			"name": "[JAVASCRIPT] — Storage types",
+			"scope": ["storage.type", "storage.type.class", "storage.modifier", "keyword.control", "keyword.operator"],
+			"settings": {
+				"foreground": "#D782D9"
+			}
+		},
+		{
+			"name": "[JAVASCRIPT] — Docs Useless stuff",
+			"scope": "punctuation.definition.bracket.curly",
+			"settings": {
+				"foreground": "#4F4A7E"
+			}
+		},
+		{
+			"name": "Typescript React Assignment Operator",
+			"scope": ["keyword.operator.assignment.tsx", "keyword.operator.assignment.jsx"],
+			"settings": {
+				"foreground": "#D782D9"
+			}
+		},
+		{
+			"name": "[JAVASCRIPT] Keyword Operator Assignment",
+			"scope": "keyword.operator.assignment",
+			"settings": {
+				"foreground": "#D782D9"
+			}
+		},
+		{
+			"name": "[JAVASCRIPT] Typescript/React Children",
+			"scope": "meta.jsx.children.tsx",
+			"settings": {
+				"foreground": "#FBFAFB"
+			}
+		},
+		{
+			"name": "[JAVASCRIPT] - Object keys",
+			"scope": "meta.object-literal.key.js",
+			"settings": {
+				"foreground": "#6FE3C0"
+			}
+		},
+		{
+			"name": "Typescript/React Classnames and Modules",
+			"scope": [
+				"entity.name.type.class.tsx",
+				"entity.name.type.class.jsx",
+				"variable.other.readwrite.alias.tsx",
+				"variable.other.readwrite.tsx",
+				"variable.other.readwrite.alias.ts",
+				"variable.other.readwrite.alias.jsx",
+				"variable.other.readwrite.alias.js",
+				"variable.other.object.tsx",
+				"variable.other.object.jsx",
+				"variable.other.object",
+				"support.class.component.tsx",
+				"support.class.component.jsx",
+				"entity.name.type.tsx",
+				"entity.name.type.jsx",
+				"variable.other.readwrite",
+				"variable.other.object.js"
+			],
+			"settings": {
+				"foreground": "#7FE7FF"
+			}
+		},
+		{
+			"name": "[JAVASCRIPT] - .something",
+			"scope": ["variable.other.property", "variable.other.object.property"],
+			"settings": {
+				"foreground": "#FFF0A8"
+			}
+		},
+		{
+			"name": "[JAVASCRIPT] - Color for Text inside JSX",
+			"scope": "JSXNested",
+			"settings": {
+				"foreground": "#FBFAFB"
+			}
+		},
+		{
+			"name": "[JAVASCRIPT] - Parameters",
+			"scope": ["variable.parameter"],
+			"settings": {
+				"foreground": "#7FE7FF"
+			}
+		},
+		{
+			"name": "[PYTHON] - Color for Self Argument",
+			"scope": "variable.parameter.function.language.special.self.python",
+			"settings": {
+				"foreground": "#7FE7FF"
+			}
+		},
+		{
+			"name": "[PYTHON] - Functions",
+			"scope": [
+				"meta.function-call.python",
+				"meta.function-call.generic.python",
+				"support.function.builtin.python"
+			],
+			"settings": {
+				"foreground": "#FFD93D"
+			}
+		},
+		{
+			"name": "[TYPESCRIPT] - Color for Entity Name Type",
+			"scope": "source.ts entity.name.type",
+			"settings": {
+				"foreground": "#6FE3C0"
+			}
+		},
+		{
+			"name": "[TYPESCRIPT] - Color for Keyword",
+			"scope": "source.ts keyword",
+			"settings": {
+				"foreground": "#FFD93D"
+			}
+		},
+		{
+			"name": "[TYPESCRIPT] - Color for Punctuation Parameters",
+			"scope": "source.ts punctuation.definition.parameters",
+			"settings": {
+				"foreground": "#E6E7FB"
+			}
+		},
+		{
+			"name": "[TYPESCRIPT] - Color for Punctuation Arrow Parameters",
+			"scope": "meta.arrow.ts punctuation.definition.parameters",
+			"settings": {
+				"foreground": "#FFF0A8"
+			}
+		},
+		{
+			"name": "[TYPESCRIPT] - Color for Storage",
+			"scope": "source.ts storage",
+			"settings": {
+				"foreground": "#7FE7FF"
+			}
+		},
+		{
+			"name": "[MARKDOWN] - Color for Heading Name Section",
+			"scope": [
+				"entity.name.section.markdown",
+				"markup.heading.setext.1.markdown",
+				"markup.heading.setext.2.markdown"
+			],
+			"settings": {
+				"foreground": "#FFD93D",
+				"fontStyle": "bold"
+			}
+		},
+		{
+			"name": "[MARKDOWN] - Diff Code Inserted Block",
+			"scope": ["markup.inserted.diff", "punctuation.definition.inserted.diff"],
+			"settings": {
+				"foreground": "#7FE86A"
+			}
+		},
+		{
+			"name": "[MARKDOWN] - Diff Deleted Code Block",
+			"scope": ["markup.deleted.diff", "punctuation.definition.deleted.diff"],
+			"settings": {
+				"foreground": "#F67B77"
+			}
+		},
+		{
+			"name": "[MARKDOWN] - Diff Meta text",
+			"scope": ["meta.embedded.block.diff"],
+			"settings": {
+				"foreground": "#FBFAFB"
+			}
+		},
+		{
+			"name": "[MARKDOWN] - Color for Paragraph",
+			"scope": "meta.paragraph.markdown",
+			"settings": {
+				"foreground": "#FBFAFB"
+			}
+		},
+		{
+			"name": "[MARKDOWN] - Comment Punctuation",
+			"scope": ["punctuation.definition.from-file.diff", "meta.diff.header.from-file"],
+			"settings": {
+				"foreground": "#9C86F5"
+			}
+		},
+		{
+			"name": "[MARKDOWN] - Color for Text inside inline code block `code`",
+			"scope": "markup.inline.raw.string.markdown",
+			"settings": {
+				"foreground": "#A9A3D6"
+			}
+		},
+		{
+			"name": "[MARKDOWN] - Color for Quote Punctuation",
+			"scope": "beginning.punctuation.definition.quote.markdown",
+			"settings": {
+				"foreground": "#FFD93D"
+			}
+		},
+		{
+			"name": "[MARKDOWN] - Color for Quote Paragraph",
+			"scope": ["markup.quote.markdown meta.paragraph.markdown", "punctuation.definition.quote.begin.markdown"],
+			"settings": {
+				"foreground": "#A9A3D6"
+			}
+		},
+		{
+			"name": "[MARKDOWN] - Color for Separator",
+			"scope": "meta.separator.markdown",
+			"settings": {
+				"foreground": "#FFD93D"
+			}
+		},
+		{
+			"name": "[MARKDOWN] - Color for Emphasis Bold",
+			"scope": "markup.bold.markdown",
+			"settings": {
+				"fontStyle": "bold"
+			}
+		},
+		{
+			"name": "[MARKDOWN] - Color for Emphasis Italic",
+			"scope": "markup.italic.markdown",
+			"settings": {
+				"fontStyle": "italic"
+			}
+		},
+		{
+			"name": "[MARKDOWN] - Color for Lists",
+			"scope": [
+				"beginning.punctuation.definition.list.markdown",
+				"punctuation.definition.list.begin.markdown",
+				"markup.list.unnumbered.markdown"
+			],
+			"settings": {
+				"foreground": "#FFD93D"
+			}
+		},
+		{
+			"name": "[MARKDOWN] - Link/Image title string",
+			"scope": [
+				"string.other.link.description.title.markdown punctuation.definition.string.markdown",
+				"meta.link.inline.markdown string.other.link.description.title.markdown",
+				"string.other.link.description.title.markdown punctuation.definition.string.begin.markdown",
+				"string.other.link.description.title.markdown punctuation.definition.string.end.markdown",
+				"meta.image.inline.markdown string.other.link.description.title.markdown"
+			],
+			"settings": {
+				"foreground": "#9BEFA8",
+				"fontStyle": ""
+			}
+		},
+		{
+			"name": "[MARKDOWN] - Color for Link Title",
+			"scope": [
+				"meta.link.inline.markdown string.other.link.title.markdown",
+				"meta.link.reference.markdown string.other.link.title.markdown",
+				"meta.link.reference.def.markdown markup.underline.link.markdown"
+			],
+			"settings": {
+				"foreground": "#FFD93D",
+				"fontStyle": "underline"
+			}
+		},
+		{
+			"name": "[MARKDOWN] - Color for Link/Image Title",
+			"scope": ["markup.underline.link.markdown", "string.other.link.description.title.markdown"],
+			"settings": {
+				"foreground": "#A9A3D6"
+			}
+		},
+		{
+			"name": "[MARKDOWN] - Color for Inline Code",
+			"scope": ["fenced_code.block.language", "markup.inline.raw.markdown"],
+			"settings": {
+				"foreground": "#7FE7FF"
+			}
+		},
+		{
+			"name": "[MARKDOWN] - Color for Punctuation — Heading, `Code` and fenced ```code blocks```, **Bold**",
+			"scope": [
+				"punctuation.definition.markdown",
+				"punctuation.definition.raw.markdown",
+				"punctuation.definition.heading.markdown",
+				"punctuation.definition.bold.markdown",
+				"punctuation.definition.italic.markdown"
+			],
+			"settings": {
+				"foreground": "#4F4A7E"
+			}
+		},
+		{
+			"name": "[MARKDOWN] - LINK Brackets",
+			"scope": [
+				"meta.link.inline.markdown punctuation.definition.string.begin.markdown",
+				"meta.link.inline.markdown punctuation.definition.string.end.markdown",
+				"meta.link.reference.markdown punctuation.definition.string.begin.markdown",
+				"meta.link.reference.markdown punctuation.definition.string.end.markdown",
+				"string.other.link.description.markdown"
+			],
+			"settings": {
+				"foreground": "#FFD93D"
+			}
+		},
+		{
+			"name": "[MARKDOWN] - IMG LINK Brackets",
+			"scope": [
+				"meta.image.inline.markdown punctuation.definition.string.begin.markdown",
+				"meta.image.inline.markdown punctuation.definition.string.end.markdown",
+				"string.other.link.description.markdown"
+			],
+			"settings": {
+				"foreground": "#D782D9"
+			}
+		},
+		{
+			"name": "[MARKDOWN] - LINK ALT URI",
+			"scope": [
+				"markup.underline.link.markdown",
+				"punctuation.definition.metadata.markdown",
+				"markup.underline.link.image.markdown",
+				"constant.other.reference.link.markdown",
+				"punctuation.definition.constant.markdown",
+				"punctuation.definition.constant.begin.markdown",
+				"punctuation.definition.constant.end.markdown"
+			],
+			"settings": {
+				"foreground": "#A9A3D6"
+			}
+		},
+		{
+			"name": "[PUG] - Color for Entity Name",
+			"scope": "text.jade entity.name",
+			"settings": {
+				"foreground": "#7FE7FF"
+			}
+		},
+		{
+			"name": "[PUG] - Types",
+			"scope": ["storage.type.function.pug"],
+			"settings": {
+				"foreground": "#D782D9"
+			}
+		},
+		{
+			"name": "[PUG] - Var Params",
+			"scope": ["variable.parameter.function.js"],
+			"settings": {
+				"foreground": "#7FE7FF"
+			}
+		},
+		{
+			"name": "[PUG] - Imports",
+			"scope": ["variable.control.import.include.pug"],
+			"settings": {
+				"foreground": "#8FE99A"
+			}
+		},
+		{
+			"name": "[PUG] - Color for String Interpolated",
+			"scope": "text.jade string.interpolated",
+			"settings": {
+				"foreground": "#FFF0A8"
+			}
+		},
+		{
+			"name": "[C#] - Color for Annotations",
+			"scope": "storage.type.cs",
+			"settings": {
+				"foreground": "#7FE7FF"
+			}
+		},
+		{
+			"name": "[C#] - Color for Properties",
+			"scope": "entity.name.variable.property.cs",
+			"settings": {
+				"foreground": "#7FE7FF"
+			}
+		},
+		{
+			"name": "[C#] - Color for Storage modifiers",
+			"scope": "storage.modifier.cs",
+			"settings": {
+				"foreground": "#6FE3C0"
+			}
+		},
+		{
+			"name": "[PHP] - Color for Entity",
+			"scope": ["source.php entity", "variable.other.class.php"],
+			"settings": {
+				"foreground": "#7FE7FF"
+			}
+		},
+		{
+			"name": "[PHP] - Docs Keywords",
+			"scope": ["keyword.other.phpdoc.php"],
+			"settings": {
+				"foreground": "#D782D9"
+			}
+		},
+		{
+			"name": "[PHP] - Functions",
+			"scope": [
+				"entity.name.function.php",
+				"support.function.basic_functions.php",
+				"meta.function-call.php",
+				"variable.other.property"
+			],
+			"settings": {
+				"foreground": "#FFD93D"
+			}
+		},
+		{
+			"name": "[PHP] - Variables",
+			"scope": [
+				"variable.other.php",
+				"punctuation.definition.variable.php",
+				"variable.other.global.php",
+				"variable.language.this.php"
+			],
+			"settings": {
+				"foreground": "#7FE7FF"
+			}
+		},
+		{
+			"name": "[PHP] - Color for Storage Modifiers",
+			"scope": ["storage.modifier.php", "keyword.other.namespace.php"],
+			"settings": {
+				"foreground": "#D782D9"
+			}
+		},
+		{
+			"name": "[YML] — KEYWORDS",
+			"scope": ["entity.name.tag.yaml"],
+			"settings": {
+				"foreground": "#FFD93D"
+			}
+		},
+		{
+			"name": "[YML] — Punctuation",
+			"scope": ["punctuation.definition.block.sequence.item.yaml"],
+			"settings": {
+				"foreground": "#E6E7FB"
+			}
+		},
+		{
+			"name": "[PHP] - Keywords for definition",
+			"scope": ["storage.type.function.php", "meta.function.parameters.php"],
+			"settings": {
+				"foreground": "#B79CFF"
+			}
+		},
+		{
+			"name": "[PHP Blade] - Keywords for definition",
+			"scope": ["keyword.blade"],
+			"settings": {
+				"foreground": "#D782D9"
+			}
+		},
+		{
+			"name": "[PHP Blade] - Punctuation",
+			"scope": ["begin.bracket.round.blade.php", "end.bracket.round.blade.php"],
+			"settings": {
+				"foreground": "#E6E7FB"
+			}
+		},
+		{
+			"name": "[PHP Blade] - Construct",
+			"scope": ["support.function.construct.begin.blade", "support.function.construct.end.blade"],
+			"settings": {
+				"foreground": "#FFF0A8"
+			}
+		},
+		{
+			"name": "[GO] - Keywords for definition",
+			"scope": ["keyword.package.go", "keyword.import.go"],
+			"settings": {
+				"foreground": "#D782D9"
+			}
+		},
+		{
+			"name": "[GO] - Functions",
+			"scope": ["keyword.function.go"],
+			"settings": {
+				"foreground": "#B79CFF"
+			}
+		},
+		{
+			"name": "[GO] - Variables",
+			"scope": ["variable.other.assignment.go"],
+			"settings": {
+				"foreground": "#7FE7FF"
+			}
+		},
+		{
+			"name": "[GO] - Punctuation",
+			"scope": [
+				"punctuation.definition.string.begin.go",
+				"punctuation.definition.string.end.go",
+				"support.function.go"
+			],
+			"settings": {
+				"foreground": "#FFD93D"
+			}
+		},
+		{
+			"name": "[RUBY] - Interpolation Quoted Double & Block Inline",
+			"scope": [
+				"punctuation.section.embedded.end.ruby",
+				"punctuation.section.embedded.begin.ruby",
+				"punctuation.section.scope.begin.ruby",
+				"punctuation.section.scope.end.ruby"
+			],
+			"settings": {
+				"foreground": "#FFF0A8"
+			}
+		},
+		{
+			"name": "[RUBY] - Constant",
+			"scope": "variable.other.constant.ruby",
+			"settings": {
+				"foreground": "#6FE3C0"
+			}
+		},
+		{
+			"name": "[RUBY] - Class",
+			"scope": "entity.name.type.class.ruby",
+			"settings": {
+				"foreground": "#B79CFF"
+			}
+		},
+		{
+			"name": "[RUBY] - Variables",
+			"scope": ["variable.other.block.ruby", "variable.other.ruby"],
+			"settings": {
+				"foreground": "#7FE7FF"
+			}
+		},
+		{
+			"name": "[RUBY] - Separators",
+			"scope": "punctuation.separator.other.ruby",
+			"settings": {
+				"foreground": "#D782D9"
+			}
+		},
+		{
+			"name": "[RUBY] - Special Methods",
+			"scope": "keyword.other.special-method.ruby",
+			"settings": {
+				"foreground": "#FFF0A8"
+			}
+		},
+		{
+			"name": "[SHELL] - Function Keyword",
+			"scope": ["storage.type.function.shell"],
+			"settings": {
+				"foreground": "#B79CFF"
+			}
+		},
+		{
+			"name": "[SHELL] - Var Other",
+			"scope": ["variable.other.special.shell", "punctuation.definition.variable.shell"],
+			"settings": {
+				"foreground": "#D782D9"
+			}
+		},
+		{
+			"name": "[GRAPHQL] — Variable",
+			"scope": ["variable.graphql"],
+			"settings": {
+				"foreground": "#F2ECC4"
+			}
+		},
+		{
+			"name": "[GRAPHQL] — Keywords",
+			"scope": ["keyword.operation.graphql"],
+			"settings": {
+				"foreground": "#B79CFF"
+			}
+		},
+		{
+			"name": "[SQL] Source",
+			"scope": ["source.sql"],
+			"settings": {
+				"foreground": "#E6E7FB"
+			}
+		},
+		{
+			"name": "[SQL] — Keywords",
+			"scope": ["source.sql keyword.other", "support.function.mysqli.php"],
+			"settings": {
+				"foreground": "#F2ECC4"
+			}
+		},
+		{
+			"name": "[SQL] — Functions Used",
+			"scope": ["support.function.mysqli.php", "source.sql support.function"],
+			"settings": {
+				"foreground": "#FFD93D"
+			}
+		},
+		{
+			"name": "[SQL] — RegExp String",
+			"scope": ["string.regexp", "string.regexp keyword.other"],
+			"settings": {
+				"foreground": "#E6E7FB"
+			}
+		},
+		{
+			"name": "[SQL] — Other keywords",
+			"scope": ["keyword.other.DML.sql"],
+			"settings": {
+				"foreground": "#D782D9"
+			}
+		},
+		{
+			"name": "[TOML] — SYNTAX",
+			"scope": ["punctuation.definition.table.array.toml"],
+			"settings": {
+				"foreground": "#E6E7FB"
+			}
+		},
+		{
+			"name": "[TOML] — Other keywords",
+			"scope": ["entity.other.attribute-name.table.array.toml", "entity.other.attribute-name.table.toml"],
+			"settings": {
+				"foreground": "#D782D9"
+			}
+		},
+		{
+			"name": "[TOML] — Keywords",
+			"scope": ["keyword.key.toml"],
+			"settings": {
+				"foreground": "#FFD93D"
+			}
+		},
+		{
+			"name": "[DOCKER] — Keywords",
+			"scope": ["keyword.other.special-method.dockerfile"],
+			"settings": {
+				"foreground": "#FFD93D"
+			}
+		},
+		{
+			"name": "[RUST] — Keywords",
+			"scope": ["keyword.other.rust"],
+			"settings": {
+				"foreground": "#D782D9"
+			}
+		},
+		{
+			"name": "[RUST] — Keyword Fn",
+			"scope": ["keyword.other.fn.rust"],
+			"settings": {
+				"foreground": "#B79CFF"
+			}
+		},
+		{
+			"name": "[ENV] — Keyword",
+			"scope": ["keyword.other.env"],
+			"settings": {
+				"foreground": "#D782D9"
+			}
+		},
+		{
+			"name": "[ENV] — Variable",
+			"scope": ["variable.other.env"],
+			"settings": {
+				"foreground": "#FFD93D"
+			}
+		},
+		{
+			"name": "[ENV] — Source",
+			"scope": ["source.env"],
+			"settings": {
+				"foreground": "#E6E7FB"
+			}
+		},
+		{
+			"name": "[ENV] — Punctuation",
+			"scope": [
+				"keyword.other.template.begin.env",
+				"keyword.other.template.end.env",
+				"keyword.operator.assignment.env"
+			],
+			"settings": {
+				"foreground": "#D782D9"
+			}
+		},
+		{
+			"name": "[JS] — Double Destructure of Object",
+			"scope": ["variable.object.property"],
+			"settings": {
+				"foreground": "#7FE7FF"
+			}
+		},
+		{
+			"name": "[JS] — Regex",
+			"scope": ["string.regexp.js"],
+			"settings": {
+				"foreground": "#B79CFF"
+			}
+		},
+		{
+			"name": "[CSV] — Keyword 2",
+			"scope": ["keyword.rainbow2"],
+			"settings": {
+				"foreground": "#D782D9"
+			}
+		},
+		{
+			"name": "[NIM] — Keyword",
+			"scope": ["keyword.other.nim", "keyword.other"],
+			"settings": {
+				"foreground": "#D782D9"
+			}
+		},
+		{
+			"name": "[NIM] — boolean",
+			"scope": ["keyword.boolean"],
+			"settings": {
+				"foreground": "#FF7A9C"
+			}
+		},
+		{
+			"name": "[NIM] — {}",
+			"scope": ["punctuation.pragma.start.nim", "punctuation.pragma.end.nim", "entity.name.function.nim"],
+			"settings": {
+				"foreground": "#FFD93D"
+			}
+		},
+		{
+			"name": "Deleted",
+			"scope": ["markup.deleted"],
+			"settings": {
+				"foreground": "#F67B77"
+			}
+		},
+		{
+			"name": "Inserted",
+			"scope": ["markup.inserted"],
+			"settings": {
+				"foreground": "#7FE86A"
+			}
+		},
+		{
+			"name": "Underline",
+			"scope": ["markup.underline"],
+			"settings": {
+				"fontStyle": "underline"
+			}
+		},
+		{
+			"name": "[ITALICS] All the awesome italics live here.",
+			"scope": [
+				"modifier",
+				"this",
+				"comment",
+				"storage.modifier",
+				"entity.other.attribute-name",
+				"entity.other.attribute-name.html",
+				"punctuation.definition.comment",
+				"text.html.basic entity.other",
+				"entity.other.attribute-name",
+				"markup.quote.markdown meta.paragraph.markdown",
+				"markup.italic.markdown",
+				"text.jade entity.other.attribute-name.tag",
+				"keyword.control.from",
+				"entity.other.attribute-name.tag.pug"
+			],
+			"settings": {
+				"fontStyle": "italic"
+			}
+		}
+	]
+}
