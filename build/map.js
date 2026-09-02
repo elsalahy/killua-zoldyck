@@ -102,7 +102,7 @@ const godspeed = {
 // whole range (4.69–4.81:1 worst case), which means the numbers below were
 // chosen for how loud the band reads, not to buy back legibility.
 const LINE_WASH = '66';   // 40% — the changed line
-const WORD_WASH = 'A6';   // 65% — the words that actually changed
+const WORD_WASH = 'E6';   // 90% — the words that actually changed
 const GUTTER_WASH = 'C0'; // 75% — the margin strip, line numbers still 4.1:1
 const RULER = 'CC';       // 80% — scrollbar marks, nothing drawn on top of them
 const CLEAR = '#00000000';
@@ -162,10 +162,14 @@ const overrides = ({ accent }) => {
 		'diffEditorGutter.removedLineBackground': p.removedGround + GUTTER_WASH,
 		'diffEditorOverview.insertedForeground': p.electric,
 		'diffEditorOverview.removedForeground': p.magenta,
-		// The word wash already marks the change; a border on top of it just
-		// adds noise.
-		'diffEditor.insertedTextBorder': CLEAR,
-		'diffEditor.removedTextBorder': CLEAR,
+		// A vivid outline on the words that actually changed. The band and the
+		// word wash are the same hue, so depth alone separates them by only
+		// ~ΔE 16 — you can see that a line changed but not which part of it. An
+		// outline fixes that for free: it is a thin edge, so unlike a stronger
+		// fill it costs the text sitting on it no contrast at all. Same two
+		// colours as the gutter and scrollbar marks.
+		'diffEditor.insertedTextBorder': p.electric,
+		'diffEditor.removedTextBorder': p.magenta,
 		// The rule between the two panes — the turtleneck plum, one of the five
 		// palette anchors.
 		'diffEditor.border': p.plum,

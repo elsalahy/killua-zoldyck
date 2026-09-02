@@ -87,6 +87,8 @@ function extract(theme) {
     'diff-gutter-add': at('diffEditorGutter.insertedLineBackground', 'transparent'),
     'diff-gutter-del': at('diffEditorGutter.removedLineBackground', 'transparent'),
     'diff-border': at('diffEditor.border', 'transparent'),
+    'diff-edge-add': at('diffEditor.insertedTextBorder', 'transparent'),
+    'diff-edge-del': at('diffEditor.removedTextBorder', 'transparent'),
     // Syntax
     'c': tok('comment'),
     'k': tok('keyword'),
@@ -488,8 +490,8 @@ const HEAD = `<meta charset="utf-8">
 	.diff .dl.del { background: var(--diff-line-del); }
 	.diff .dl.add .nr, .diff .dl.add .sg { background: var(--diff-gutter-add); }
 	.diff .dl.del .nr, .diff .dl.del .sg { background: var(--diff-gutter-del); }
-	.diff .dl.add .w { background: var(--diff-word-add); }
-	.diff .dl.del .w { background: var(--diff-word-del); }
+	.diff .dl.add .w { background: var(--diff-word-add); box-shadow: inset 0 0 0 1px var(--diff-edge-add); }
+	.diff .dl.del .w { background: var(--diff-word-del); box-shadow: inset 0 0 0 1px var(--diff-edge-del); }
 
 	.now {
 		display: flex; align-items: baseline; justify-content: space-between;

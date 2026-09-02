@@ -14,8 +14,8 @@
 		"editorOverviewRuler.deletedForeground": "#FF4D85CC",
 		"editorOverviewRuler.addedForeground": "#3FC4FFCC",
 		"diffEditor.border": "#754571",
-		"diffEditor.removedTextBorder": "#00000000",
-		"diffEditor.insertedTextBorder": "#00000000",
+		"diffEditor.removedTextBorder": "#FF4D85",
+		"diffEditor.insertedTextBorder": "#3FC4FF",
 		"diffEditorOverview.removedForeground": "#FF4D85",
 		"diffEditorOverview.insertedForeground": "#3FC4FF",
 		"diffEditorGutter.removedLineBackground": "#3C021FC0",
@@ -142,8 +142,8 @@
 
 		// Diff Editor.
 		// https://code.visualstudio.com/docs/getstarted/theme-color-reference#_diff-editor-colors
-		"diffEditor.insertedTextBackground": "#030B63A6",
-		"diffEditor.removedTextBackground": "#3C021FA6",
+		"diffEditor.insertedTextBackground": "#030B63E6",
+		"diffEditor.removedTextBackground": "#3C021FE6",
 
 		// Editor Groups & Tabs.
 		// "editorGroup.background": "#F0473FF5", // Deprecated in v1.25

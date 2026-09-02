@@ -2,7 +2,7 @@
 	"name": "killua-zoldyck",
 	"displayName": "Killua",
 	"description": "A Hunter × Hunter theme for VS Code — Shades of Purple re-tinted to Killua Zoldyck's palette. Four variants: Narukami gold or Godspeed blue, each in normal and super dark.",
-	"version": "1.2.0",
+	"version": "1.2.1",
 	"publisher": "elsalahy",
 	"license": "MIT",
 	"icon": "images/icon.png",

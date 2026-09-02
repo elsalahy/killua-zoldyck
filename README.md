@@ -115,10 +115,18 @@ times louder than a bright tint *and* easier to read than the plain background.
 Worst-case syntax contrast on a changed word is 6.26:1, against 3.87:1 for the
 bright version that came before it.
 
+The words that actually changed sit on the same ground at 90% and carry a thin
+vivid outline — `#3FC4FF` and `#FF4D85`, the same two colours as the gutter and
+scrollbar marks. The outline is doing real work: band and word wash share a hue,
+so depth alone separates them by only about ΔE 16, which tells you a line
+changed but not which part of it. An edge is free by comparison — it marks the
+change exactly without costing the text on top of it any contrast at all.
+
 Both grounds are the strongest tone in their hue family that still keeps every
 AA-passing foreground at AA. `npm run check` measures that, and measures
-loudness too (as CIELAB ΔE against the editor background), so a later tweak
-cannot quietly make the diff timid again in either direction.
+loudness too — against the editor background *and* between the word and its own
+line — so a later tweak cannot quietly make the diff timid again in either
+direction.
 
 ## The preview page
 

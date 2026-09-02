@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.1
+
+- The words that actually changed now carry a thin vivid outline, and sit at 90%
+  on the ground rather than 65%. The band and the word wash share a hue, so depth
+  alone separated them by only ΔE 16 — enough to see that a line changed, not
+  enough to see which part of it. `npm run check` now asserts that separation.
+
 ## 1.2.0
 
 - The diff is much louder and, at the same time, easier to read. The washes are

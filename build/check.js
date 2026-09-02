@@ -159,7 +159,7 @@ function report(label, themePath, upstreamPath) {
 
   // And the point of the wash is to be seen. Loudness is checked too, so a
   // later tweak cannot quietly make the diff timid again.
-  const LOUD = { line: 8, word: 15 };
+  const LOUD = { line: 8, word: 15, split: 12 };
 
   for (const [label, lineKey, wordKey] of [
     ['added', 'diffEditor.insertedLineBackground', 'diffEditor.insertedTextBackground'],
@@ -180,14 +180,18 @@ function report(label, themePath, upstreamPath) {
 
     const lineLoud = deltaE(lineSurface, bg);
     const wordLoud = deltaE(wordSurface, bg);
+    // The changed words have to separate from the rest of the changed line,
+    // not just from the plain background — otherwise you can see that a line
+    // changed but not which part of it.
+    const wordVsLine = deltaE(wordSurface, lineSurface);
     const legible = worst[1] >= AA && drop <= 0.35;
-    const loud = lineLoud >= LOUD.line && wordLoud >= LOUD.word;
+    const loud = lineLoud >= LOUD.line && wordLoud >= LOUD.word && wordVsLine >= LOUD.split;
     if (!legible || !loud) failures++;
 
     console.log(
       `  ${legible && loud ? '\x1b[32m✓\x1b[0m' : '\x1b[31m✗\x1b[0m'} Diff ${label.padEnd(8)}` +
       ` line ${lineSurface} ΔE ${lineLoud.toFixed(0).padStart(2)}  word ${wordSurface} ΔE ${wordLoud.toFixed(0).padStart(2)}` +
-      `  — ${holds.length} AA colours hold at ${worst[1].toFixed(2)}:1`
+      `  split ΔE ${wordVsLine.toFixed(0)}  — ${holds.length} AA colours hold at ${worst[1].toFixed(2)}:1`
     );
   }
 
