@@ -27,7 +27,11 @@ Switch with `Cmd+K Cmd+T`.
 
 ## Install
 
+Needs Node.js. The script fetches `@vscode/vsce` through `npx` the first time.
+
 ```sh
+git clone https://github.com/elsalahy/killua-zoldyck.git
+cd killua-zoldyck
 ./install.sh
 ```
 
@@ -124,11 +128,11 @@ it, and the rule between the two panes is the turtleneck plum.
 The washes themselves are *grounds*, not tints, and that is the whole trick. A
 bright wash lightens the changed line toward the text, so loudness and
 legibility fight each other and both end up mediocre. A deep, saturated one —
-`#030B63` navy and `#3C021F` wine, dropped in at 40% on the line, 65% on the
-changed words and 75% in the gutter — keeps the band dark, so it can be three
-times louder than a bright tint *and* easier to read than the plain background.
-Worst-case syntax contrast on a changed word is 6.26:1, against 3.87:1 for the
-bright version that came before it.
+`#030B63` navy and `#3C021F` wine, dropped in at 40% on the line and 75% in the
+gutter — keeps the band dark, so it can be three times louder than a bright
+tint *and* easier to read than the plain background. Worst-case syntax
+contrast on a changed word is 5.82:1 across all four variants, against 3.87:1
+for the bright version that came before it.
 
 The words that actually changed sit on the same ground at 90% and carry a thin
 vivid outline — `#3FC4FF` and `#FF4D85`, the same two colours as the gutter and
@@ -197,7 +201,7 @@ neither can drift from what VS Code renders:
 | Host | What to do |
 | --- | --- |
 | Netlify, Vercel, Cloudflare Pages | Drag the `site` folder onto their drop zone |
-| GitHub Pages | Push the repo, then set Pages to deploy from `/site` |
+| GitHub Pages | Pages serves only the repo root or `/docs`, so deploy `site/` with a GitHub Actions workflow (`actions/upload-pages-artifact` with `path: site`) |
 | Anywhere else | Copy `site/index.html` and `site/icon.png` to the web root |
 
 The only thing the page fetches is the Google Fonts stylesheet, and every face
@@ -237,9 +241,9 @@ upstream's per-key documentation comments survive into `themes/` — the
 generated files stay readable if you'd rather tweak them directly. Regenerating
 overwrites them, so put anything permanent in `palette.js` or `map.js`.
 
-Publishing to the marketplace is not set up: `publisher` in `package.json` is a
-placeholder, and `private` is `true`. Both need changing first, along with the
-copyright holder in `LICENSE`.
+Publishing to the marketplace is not set up: `private` in `package.json` is
+`true`, and `publisher` (`elsalahy`) has to match a registered Marketplace
+publisher before `vsce publish` will accept it.
 
 ## Credit
 

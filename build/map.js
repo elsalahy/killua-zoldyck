@@ -94,9 +94,6 @@ const godspeed = {
 	'FFB454': p.periwinkle,
 };
 
-// Diff washes. Quiet lines, loud words: the whole changed line gets a faint
-// tint so a diff stays scannable, and the words that actually changed get a
-// strong one. Alphas are hex on 0–255.
 // Diff washes. These sit on top of a deep ground rather than tinting with a
 // bright colour, so the alphas can be high: contrast barely moves across this
 // whole range (4.69–4.81:1 worst case), which means the numbers below were

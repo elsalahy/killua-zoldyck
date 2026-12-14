@@ -18,7 +18,6 @@ echo "==> Packaging"
 rm -f ./*.vsix
 npx --yes @vscode/vsce package \
 	--no-dependencies \
-	--allow-missing-repository \
 	--skip-license >/dev/null
 VSIX=$(ls -t ./*.vsix | head -1)
 echo "    $VSIX"
