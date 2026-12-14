@@ -3,6 +3,8 @@
 A Hunter × Hunter theme for VS Code — [Shades of Purple][sop] re-tinted to
 Killua Zoldyck's palette.
 
+**[See all four variants live →](https://elsalahy.github.io/killua-zoldyck/)**
+
 Shades of Purple is kept intact as the foundation: every one of its 257
 workbench colours and 143 syntax rules is carried across, so contrast,
 hierarchy and language coverage are unchanged. Only the hues move — the violet
@@ -201,7 +203,7 @@ neither can drift from what VS Code renders:
 | Host | What to do |
 | --- | --- |
 | Netlify, Vercel, Cloudflare Pages | Drag the `site` folder onto their drop zone |
-| GitHub Pages | Pages serves only the repo root or `/docs`, so deploy `site/` with a GitHub Actions workflow (`actions/upload-pages-artifact` with `path: site`) |
+| GitHub Pages | Already wired up: `.github/workflows/pages.yml` rebuilds the page on every push to `main`, runs `npm run check`, and deploys only if it passes. In a fork, set Settings ▸ Pages ▸ Source to *GitHub Actions* |
 | Anywhere else | Copy `site/index.html` and `site/icon.png` to the web root |
 
 The only thing the page fetches is the Google Fonts stylesheet, and every face

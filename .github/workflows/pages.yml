@@ -1,0 +1,51 @@
+# Publishes the preview page to GitHub Pages.
+#
+# The page is rebuilt from source here rather than deployed from the committed
+# site/, so it always shows what build/palette.js and build/map.js currently
+# produce, even if a commit forgot to regenerate. npm run check gates the deploy:
+# a red check never reaches the live page.
+
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a newer push supersedes one still queued.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # No npm dependencies: the build scripts use Node built-ins only.
+      - run: npm run build
+      - run: npm run icon
+      - run: npm run check
+      - run: npm run preview
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

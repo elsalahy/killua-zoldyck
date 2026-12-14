@@ -84,8 +84,10 @@ colours whose names did not match the pattern.
 Four variants — Narukami / Godspeed × normal / super dark. 363 workbench colours
 (257 upstream), 143 syntax rules, 19 semantic tokens, 16 terminal configs.
 Installed as `elsalahy.killua-zoldyck`. `npm run check` passes clean. Hosted at
-github.com/elsalahy/killua-zoldyck; this clone pushes with the personal SSH
-key via a repo-local `core.sshCommand`.
+github.com/elsalahy/killua-zoldyck (public); this clone pushes with the personal
+SSH key via a repo-local `core.sshCommand`. Every push to `main` rebuilds the
+preview from source and deploys it to elsalahy.github.io/killua-zoldyck, gated on
+`npm run check` (`.github/workflows/pages.yml`).
 
 Done beyond the plain re-tint: caret and severity set explicitly; a diff built on
 deep grounds with outlined changed words; the full 16-colour ANSI ramp; bracket
